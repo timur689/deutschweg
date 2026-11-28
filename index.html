@@ -648,6 +648,16 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 .tr-answer p { margin: 0 0 8px; }
 .tr-h { width: 100%; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 @media (max-width: 520px) { .tr-w-row { grid-template-columns: minmax(0, 1fr) auto; } .tr-w-ru { grid-row: 2; grid-column: 1 / -1; } .tr-main { font-size: 19px; } .tr-card.big .tr-de .wd { font-size: 26px; } }
+
+/* ---------- inner pages: no backdrop blur over the moving field ----------
+   Blur under every panel had to be recomputed on each frame of the field and made scrolling stutter.
+   Inner pages get near-solid dark glass instead; the dimmed field still shows between panels. */
+body:not(.is-home) {
+  --blur: none;
+  --glass: rgba(26,26,26,.86); --glass-strong: rgba(46,46,46,.92); --glass-soft: rgba(26,26,26,.6);
+  --bg-72: rgba(12,12,12,.94); --bg-78: rgba(8,8,8,.93); --bg-86: rgba(12,12,12,.96);
+}
+body:not(.is-home) *, body:not(.is-home) *::before, body:not(.is-home) *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 </style>
 
 <div class="ambient" aria-hidden="true"></div>

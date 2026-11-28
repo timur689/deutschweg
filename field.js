@@ -4,8 +4,8 @@
 
    Производительность: цветки заранее отрисованы в нескольких размерах (как мип-карты), фон кэшируется,
    у далёких цветков не рисуются стебли, сортировка по глубине — только когда вырос новый цветок.
-   На главной поле идёт с частотой экрана, за внутренними страницами (где оно приглушено) — ~20 кадров;
-   пока страницу листают, поле замирает, чтобы прокрутка и размытые панели не подтормаживали. */
+   На главной поле идёт с частотой экрана, за внутренними страницами (где оно приглушено) — ~20 кадров.
+   Чтобы прокрутка не подтормаживала, на внутренних страницах панели не размывают фон (см. index.html). */
 (() => {
   'use strict';
 
@@ -20,7 +20,6 @@
   const GRASS_SHARE = 0.3;
   const HORIZON = 0.47;             // доля высоты экрана, где проходит горизонт
   const DIM_FRAME_MS = 48;          // частота за внутренними страницами (поле там приглушено)
-  const SCROLL_PAUSE_MS = 160;      // пока страницу листают, поле стоит — прокрутка остаётся гладкой
   const TOUCH_SPARE_PX = 140;       // запас по высоте под адресную строку телефона
   const MAX_DT = 50;                // после паузы не «прыгаем» далеко вперёд
   const MAX_DPR = 1.5;              // выше — почти не видно разницы, а рисовать вдвое дольше
@@ -45,7 +44,6 @@
   let W = 0;
   let H = 0;
   let viewH = 0;
-  let scrollingUntil = 0;
   let dpr = 1;
   let focal = 1;
   let horizonY = 0;
@@ -296,7 +294,6 @@
 
   function loop(t) {
     raf = requestAnimationFrame(loop);
-    if (t < scrollingUntil) { last = t; return; }
     const dimmed = !document.body.classList.contains('is-home');
     if (dimmed && t - last < DIM_FRAME_MS) return;
     const dt = last ? Math.min(MAX_DT, t - last) : 0;
@@ -318,10 +315,6 @@
   window.addEventListener('pointercancel', release, { passive: true });
   document.addEventListener('mouseleave', () => { pointer.active = false; });
   window.addEventListener('blur', () => { pointer.active = false; });
-  const scrolling = () => { scrollingUntil = performance.now() + SCROLL_PAUSE_MS; };
-  window.addEventListener('scroll', scrolling, { passive: true });
-  window.addEventListener('wheel', scrolling, { passive: true });
-  window.addEventListener('touchmove', scrolling, { passive: true });
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else start(); });
   if (reduce.addEventListener) reduce.addEventListener('change', start);
