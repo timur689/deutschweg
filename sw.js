@@ -1,5 +1,5 @@
 /* Service worker Deutschweg: файлы приложения хранятся на устройстве, чтобы оно работало без интернета. */
-const CACHE = 'deutschweg-f33d844d63da';
+const CACHE = 'deutschweg-11bb5c97786c';
 const FILES = [
   "./",
   "./index.html",

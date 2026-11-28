@@ -4,7 +4,8 @@
 
    Производительность: цветки заранее отрисованы в нескольких размерах (как мип-карты), фон кэшируется,
    у далёких цветков не рисуются стебли, сортировка по глубине — только когда вырос новый цветок.
-   На главной поле идёт с частотой экрана, за внутренними страницами (где оно приглушено) — 30 кадров. */
+   На главной поле идёт с частотой экрана, за внутренними страницами (где оно приглушено) — ~20 кадров;
+   пока страницу листают, поле замирает, чтобы прокрутка и размытые панели не подтормаживали. */
 (() => {
   'use strict';
 
@@ -18,7 +19,9 @@
   const MAX_ITEMS = 3400;
   const GRASS_SHARE = 0.3;
   const HORIZON = 0.47;             // доля высоты экрана, где проходит горизонт
-  const DIM_FRAME_MS = 32;          // частота за внутренними страницами
+  const DIM_FRAME_MS = 48;          // частота за внутренними страницами (поле там приглушено)
+  const SCROLL_PAUSE_MS = 160;      // пока страницу листают, поле стоит — прокрутка остаётся гладкой
+  const TOUCH_SPARE_PX = 140;       // запас по высоте под адресную строку телефона
   const MAX_DT = 50;                // после паузы не «прыгаем» далеко вперёд
   const MAX_DPR = 1.5;              // выше — почти не видно разницы, а рисовать вдвое дольше
   const SKY_STARS = 70;
@@ -41,6 +44,8 @@
 
   let W = 0;
   let H = 0;
+  let viewH = 0;
+  let scrollingUntil = 0;
   let dpr = 1;
   let focal = 1;
   let horizonY = 0;
@@ -164,18 +169,24 @@
     backdrop = c;
   }
 
+  /* Холст выше экрана на запас под адресную строку: когда она прячется и появляется при прокрутке,
+     высота окна меняется, но холст не пересоздаётся (это и давало подтормаживания). */
   function resize() {
     const w = window.innerWidth;
     const h = Math.max(window.innerHeight, document.documentElement.clientHeight);
-    const regen = w !== W || Math.abs(h - H) > 140;
+    if (w === W && h <= H && h >= viewH - TOUCH_SPARE_PX) return;
+    const regen = w !== W || Math.abs(h - viewH) > TOUCH_SPARE_PX;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
     W = w;
-    H = h;
+    viewH = h;
+    H = h + (touch ? TOUCH_SPARE_PX : 0);
     dpr = Math.min(MAX_DPR, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
+    canvas.style.height = `${H}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    focal = Math.max(H, W * 0.75) * 0.9;
-    horizonY = H * HORIZON;
+    focal = Math.max(viewH, W * 0.75) * 0.9;
+    horizonY = viewH * HORIZON;
     spread = W / 2 / focal;
     makeBackdrop();
     if (regen || !items.length) populate();
@@ -285,6 +296,7 @@
 
   function loop(t) {
     raf = requestAnimationFrame(loop);
+    if (t < scrollingUntil) { last = t; return; }
     const dimmed = !document.body.classList.contains('is-home');
     if (dimmed && t - last < DIM_FRAME_MS) return;
     const dt = last ? Math.min(MAX_DT, t - last) : 0;
@@ -306,6 +318,10 @@
   window.addEventListener('pointercancel', release, { passive: true });
   document.addEventListener('mouseleave', () => { pointer.active = false; });
   window.addEventListener('blur', () => { pointer.active = false; });
+  const scrolling = () => { scrollingUntil = performance.now() + SCROLL_PAUSE_MS; };
+  window.addEventListener('scroll', scrolling, { passive: true });
+  window.addEventListener('wheel', scrolling, { passive: true });
+  window.addEventListener('touchmove', scrolling, { passive: true });
   window.addEventListener('resize', resize);
   document.addEventListener('visibilitychange', () => { if (document.hidden) cancelAnimationFrame(raf); else start(); });
   if (reduce.addEventListener) reduce.addEventListener('change', start);
