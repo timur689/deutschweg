@@ -474,8 +474,12 @@
     </a>`;
   }
 
+  /** Порядок изучения: сначала все der, потом die, потом das, затем слова без артикля. Внутри группы — как в уроке. */
+  const ART_ORDER = (w) => { const i = ARTS.indexOf(w.art); return i < 0 ? ARTS.length : i; };
+  const byArticle = (words) => words.map((w, i) => [w, i]).sort((a, b) => ART_ORDER(a[0]) - ART_ORDER(b[0]) || a[1] - b[1]).map(([w]) => w);
+
   function wordGrid(words) {
-    return `<div class="words">${words.map((w) => {
+    return `<div class="words">${byArticle(words).map((w) => {
       const st = wordStatus(w.key);
       return `<div class="word"><div>${wordHtml(w)}<div class="pl">${wordExtra(w)}</div><div class="ru">${esc(w.ru)}</div>${st.cls ? `<span class="st ${st.cls}">${st.label}</span>` : ''}</div>${speakBtn(w.de)}</div>`;
     }).join('')}</div>`;
@@ -770,7 +774,7 @@
   function startLearn(groupId) {
     const g = group(groupId);
     if (!g) return;
-    const intro = g.words.map((w, n) => ({ t: 'intro', key: w.key, n: n + 1, of: g.words.length }));
+    const intro = byArticle(g.words).map((w, n) => ({ t: 'intro', key: w.key, n: n + 1, of: g.words.length }));
     const round1 = shuffle(g.words).map((w) => makeWordQ(w, w.art ? 'art' : 'de2ru'));
     const round2 = shuffle(g.words).map((w) => makeWordQ(w, 'type'));
     openSession({ kind: 'learn', unitId: groupId, title: `Слова: ${g.t}`, items: [...intro, ...round1, ...round2], back: groupHref(g) });
