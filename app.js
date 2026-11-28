@@ -770,9 +770,10 @@
   function startLearn(groupId) {
     const g = group(groupId);
     if (!g) return;
+    const intro = g.words.map((w, n) => ({ t: 'intro', key: w.key, n: n + 1, of: g.words.length }));
     const round1 = shuffle(g.words).map((w) => makeWordQ(w, w.art ? 'art' : 'de2ru'));
     const round2 = shuffle(g.words).map((w) => makeWordQ(w, 'type'));
-    openSession({ kind: 'learn', unitId: groupId, title: `Слова: ${g.t}`, items: [...round1, ...round2], back: groupHref(g) });
+    openSession({ kind: 'learn', unitId: groupId, title: `Слова: ${g.t}`, items: [...intro, ...round1, ...round2], back: groupHref(g) });
   }
 
   function reviewQ(w) {
@@ -855,16 +856,46 @@
     const s = session;
     if (s.phase === 'done') return renderDone();
     const item = s.items[s.i];
-    const pct = Math.round((s.i / s.items.length) * 100);
+    if (item.t === 'intro') return renderIntro(item, Math.round(((item.n - 1) / item.of) * 100));
+    const skip = s.items.filter((it) => it.t === 'intro').length;
+    const qPct = Math.round(((s.i - skip) / (s.items.length - skip)) * 100);
     const body = item.t === 'build' ? renderBuild(item) : renderWordQ(item);
     const fb = s.phase === 'feedback' ? renderFeedback(item) : '';
     return `<div class="session">
       <div class="s-top"><button class="icon-btn" data-act="exit" aria-label="Завершить">✕</button>
-        <div class="track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
-        <span class="s-count">${s.i + 1} / ${s.items.length}</span></div>
+        <div class="track" role="progressbar" aria-valuenow="${qPct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${qPct}%"></i></div>
+        <span class="s-count">${s.i - skip + 1} / ${s.items.length - skip}</span></div>
       <p class="eyebrow">${esc(s.title)}</p>
       <div class="card">${body}${fb}</div>
     </div>`;
+  }
+
+  /** Знакомство с новым словом перед тестом: слово, перевод, формы и пример. */
+  function renderIntro(item, pct) {
+    const s = session;
+    const w = WORD[item.key];
+    const extra = wordExtra(w);
+    const last = item.n === item.of;
+    return `<div class="session">
+      <div class="s-top"><button class="icon-btn" data-act="exit" aria-label="Завершить">✕</button>
+        <div class="track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+        <span class="s-count">${item.n} / ${item.of}</span></div>
+      <p class="eyebrow">${esc(s.title)} · сначала посмотрите</p>
+      <div class="card"><div class="prompt"><span class="muted small">Новое слово — прочитайте, послушайте и запомните</span>
+          <div class="row" style="gap:6px"><span class="huge">${wordHtml(w)}</span>${speakBtn(w.de)}</div>
+          ${w.forms ? `<span class="muted small">${esc(w.forms)}</span>` : ''}
+          <span class="ru-big">${esc(w.ru)}</span>
+          ${extra ? `<span class="small muted">${extra}</span>` : ''}
+          ${w.example ? `<span class="small muted" lang="de">${esc(w.example)}</span>` : ''}</div>
+        <div class="s-actions"><div class="row" style="gap:6px">${last ? '' : '<button class="btn ghost small" data-act="intro-skip">К упражнениям</button>'}</div>
+          <button class="btn primary" data-act="next" id="nextBtn">${last ? 'Начать упражнения ↵' : 'Дальше ↵'}</button></div>
+      </div></div>`;
+  }
+  function skipIntro() {
+    const s = session;
+    const first = s.items.findIndex((it) => it.t !== 'intro');
+    session = { ...s, i: first < 0 ? s.i : first, phase: 'ask', fb: null };
+    render();
   }
 
   function renderWordQ(q) {
@@ -1147,6 +1178,7 @@
     'build-giveup': () => submitSentence(true),
     accept: () => acceptOwn(),
     next: () => nextItem(),
+    'intro-skip': () => skipIntro(),
     exit: () => { const back = session.back; session = null; if (location.hash === back) render(); else location.hash = back; },
     close: () => { session = null; },
     'reset-ask': () => { ui = { ...ui, confirmReset: true }; render(); },
@@ -1186,7 +1218,8 @@
     if (!session) EXT.hooks.keydown.forEach((fn) => fn(ev));
     if (!session || session.phase === 'done') return;
     const inInput = ev.target.tagName === 'INPUT';
-    if (session.phase === 'feedback' && ev.key === 'Enter' && !ev.target.closest('button')) {
+    const onIntro = session.items[session.i] && session.items[session.i].t === 'intro';
+    if ((session.phase === 'feedback' || onIntro) && ev.key === 'Enter' && !ev.target.closest('button')) {
       ev.preventDefault();
       nextItem();
       return;
