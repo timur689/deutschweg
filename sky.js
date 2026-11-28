@@ -1,4 +1,4 @@
-/* Звёздное небо за всем приложением и приветствие на главной.
+/* Звёздное небо за всем приложением и отдельный стартовый экран с приветствием (#home, пустой адрес).
    Небо — один canvas: мерцающие звёзды трёх глубин, лёгкий параллакс при прокрутке и редкие падающие звёзды.
    При «уменьшить движение» звёзды рисуются один раз и не двигаются. */
 (() => {
@@ -192,24 +192,54 @@
     return name ? '' : '<button class="greet-ask" data-act="greet-edit">Как вас зовут?</button>';
   }
 
-  function greeting() {
+  const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const TILES = [
+    ['#path', 'Путь', 'Уроки по порядку', 'der'],
+    ['#rules', 'Грамматика', 'Правила и тесты', 'die'],
+    ['#dict', 'Словарь', 'Все слова курса', 'das'],
+    ['#practice', 'Практика', 'Тренажёры и экзамен', 'gold'],
+  ];
+
+  /** Главная кнопка: следующий урок или, если всё пройдено, повторение. */
+  function mainAction() {
+    const next = D.nextUnit();
+    if (!next) return { href: '#review', label: 'Повторить слова', sub: 'Все уроки пройдены' };
+    const st = D.unitSteps(next);
+    return {
+      href: `#unit-${next.id}`,
+      label: st.w || st.g || st.s ? 'Продолжить урок' : 'Начать урок',
+      sub: `${next.level} · Урок ${next.num} · ${next.t}`,
+    };
+  }
+
+  /** Отдельный стартовый экран: открытое небо, приветствие и вход в разделы. */
+  function home() {
     const now = new Date();
     const [de, ru] = GREETINGS[partOfDay(now.getHours())];
     const name = cleanName(homeExt().name);
     const [sayDe, sayRu] = SAYINGS[dayIndex(now) % SAYINGS.length];
     const who = name ? `, <button class="greet-name" data-act="greet-edit" title="Изменить имя">${esc(name)}</button>` : '';
-    return `<section class="greet" aria-label="Приветствие">
-      <p class="greet-date" lang="de">${dateDe(now)}</p>
-      <h1 class="greet-hi"><span lang="de">${de}</span>${who}!</h1>
-      <p class="greet-ru">${ru}${name ? `, ${esc(name)}` : ''}</p>
-      <p class="greet-line">${progressLine()}</p>
-      ${nameBlock(name)}
+    const go = mainAction();
+    const due = D.dueWords().length;
+    return `<div class="home">
+      <div class="home-brand"><span class="orb" aria-hidden="true"></span><b>Deutschweg</b></div>
+      <section class="greet" aria-label="Приветствие">
+        <p class="greet-date" lang="de">${dateDe(now)}</p>
+        <h1 class="greet-hi"><span lang="de">${de}</span>${who}!</h1>
+        <p class="greet-ru">${ru}${name ? `, ${esc(name)}` : ''}</p>
+        <p class="greet-line">${progressLine()}</p>
+        ${nameBlock(name)}
+      </section>
+      <div class="home-go">
+        <a class="home-cta" href="${go.href}"><span><small>${esc(go.sub)}</small>${go.label}</span>${ARROW}</a>
+        ${due ? `<a class="home-due" href="#review"><span>Повторить ${due} ${plural(due, 'слово', 'слова', 'слов')}</span>${ARROW}</a>` : ''}
+      </div>
+      <nav class="home-tiles" aria-label="Разделы">${TILES.map(([href, t, d, c]) => `<a class="home-tile" href="${href}"><span class="hub-dot" style="background:var(--${c})"></span><b>${t}</b><small>${d}</small></a>`).join('')}</nav>
       <figure class="greet-quote"><span class="greet-quote-k">Spruch des Tages</span>
         <blockquote lang="de">${esc(sayDe)}</blockquote>${D.speakBtn(sayDe)}
         <figcaption>${esc(sayRu)}</figcaption></figure>
-    </section>`;
+    </div>`;
   }
-  window.DW_greeting = greeting;
 
   function saveName() {
     const input = document.getElementById('greetName');
@@ -220,6 +250,7 @@
   }
 
   D.register({
+    views: { home },
     actions: {
       'greet-edit': () => {
         editing = true;
@@ -235,6 +266,7 @@
         ev.preventDefault();
         saveName();
       },
+      afterRender: () => { document.body.classList.toggle('is-home', !!document.querySelector('#app > .home')); },
       keydown: (ev) => {
         if (editing && ev.key === 'Escape' && ev.target.id === 'greetName') { editing = false; D.render(); }
       },

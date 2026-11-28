@@ -328,6 +328,7 @@
     if (h.startsWith('unit-') && UNIT[h.slice(5)]) return { view: 'unit', id: h.slice(5) };
     if (h.startsWith('rule-') && RULE[h.slice(5)]) return { view: 'rule', id: h.slice(5) };
     if (h.startsWith('pack-') && PACK[h.slice(5)]) return { view: 'pack', id: h.slice(5) };
+    if (!h && EXT.views.home) return { view: 'home' };
     if (['review', 'rules', 'dict', 'articles'].includes(h)) return { view: h };
     if (EXT.views[h]) return { view: h };
     const pre = EXT.prefixes.find(([p]) => h.startsWith(p));
@@ -392,7 +393,6 @@
     const wordsPct = Math.round((started / WORDS.length) * 100);
 
     return `
-      ${window.DW_greeting ? window.DW_greeting() : ''}
       ${heroCard(next)}
       ${due ? `<a class="cta-due" href="#review"><span>Повторить ${due} ${plural(due, 'слово', 'слова', 'слов')}<small>Пора освежить — так они останутся в памяти</small></span>${ARROW}</a>` : ''}
       <section class="wall" aria-label="Статистика">
@@ -1287,7 +1287,7 @@
     exportState: () => JSON.stringify(state),
     checkSentence, markSentence, hintWords, sentenceForm,
     esc, shuffle, plural, dayKey, addDays, startOfDay, wordHtml, wordExtra, wordStatus, speak, speakBtn,
-    countAnswer, commit, render, subnav,
+    countAnswer, commit, render, subnav, nextUnit, unitSteps,
     countResult: (ok) => { countAnswer(); if (ok) { const k = dayKey(); state.ok = { ...asObj(state.ok), [k]: (asObj(state.ok)[k] || 0) + 1 }; } }, streak, dueWords, startedWords, startWordSession,
     noteMistake: (key, data) => { noteMistake(key, data); commit(); },
     clearMistake: (key) => { clearMistake(key); commit(); },
