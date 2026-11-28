@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Deutschweg</title>
 <meta name="description" content="Немецкий с нуля до B1: уроки, правила, методичка, словарь и повторение.">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECEEF3">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0A0C11">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#070914">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070914">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Deutschweg">
@@ -15,20 +15,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Golos+Text:wght@400;500;600&display=swap">
 <style>
-/* Layout: one calm column of frosted-glass panels over a dim room lit by three soft lamps,
-   one per article colour (der blue, die rose, das green). No borders, soft radii, soft shadows. */
+/* Layout: one calm column of frosted-glass panels floating in a night sky — twinkling stars (sky.js)
+   over a deep navy gradient and three faint nebulae, one per article colour (der blue, die rose, das green).
+   Always dark: stars need the night. No borders, soft radii, soft shadows. */
 :root {
-  --bg: #ECEEF3; --bg-2: #DDE2EC; --bg-78: rgba(236,238,243,.78); --bg-72: rgba(236,238,243,.72); --bg-86: rgba(236,238,243,.86);
-  --glass: rgba(255,255,255,.62); --glass-strong: rgba(255,255,255,.86); --glass-soft: rgba(255,255,255,.40); --glass-solid: #F7F8FB;
-  --line: rgba(20,24,34,.08);
-  --ink: #141822; --muted: #586072; --faint: #8B92A2;
-  --solid: #141822; --on-solid: #F8F9FC;
-  --der: #2C59D6; --die: #CF3658; --das: #128E61;
-  --der-glow: rgba(64,108,240,.40); --die-glow: rgba(232,82,124,.28); --das-glow: rgba(36,178,118,.24);
-  --gold: #E89B2C; --gold-glow: rgba(240,166,60,.35);
-  --ok: #128E61; --bad: #CF3658;
-  --shadow: 0 1px 2px rgba(20,30,60,.05), 0 14px 34px rgba(30,40,80,.10);
-  --shadow-lift: 0 2px 4px rgba(20,30,60,.06), 0 22px 48px rgba(30,40,80,.16);
+  --bg: #070914; --bg-2: #10142A; --bg-78: rgba(7,9,20,.78); --bg-72: rgba(7,9,20,.72); --bg-86: rgba(7,9,20,.86);
+  --sky-top: #161C40; --sky-mid: #0B0F24; --sky-low: #05060E;
+  --glass: rgba(190,205,255,.07); --glass-strong: rgba(200,212,255,.13); --glass-soft: rgba(190,205,255,.045); --glass-solid: #161A2C;
+  --line: rgba(255,255,255,.08);
+  --ink: #EEF1F7; --muted: #B3BACA; --faint: #7F87A0;
+  --solid: #EEF1F7; --on-solid: #0F1218;
+  --der: #87A7FF; --die: #FF7E98; --das: #4FD49B;
+  --der-glow: rgba(90,130,255,.26); --die-glow: rgba(255,90,150,.14); --das-glow: rgba(60,210,160,.12);
+  --gold: #F5B451; --gold-glow: rgba(245,170,70,.28);
+  --ok: #4FD49B; --bad: #FF7E98;
+  color-scheme: dark;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.45);
+  --shadow-lift: 0 2px 4px rgba(0,0,0,.35), 0 24px 56px rgba(0,0,0,.55);
   --blur: blur(22px) saturate(160%);
   --r: 24px; --r-s: 16px; --gap: 12px; --nav-h: 68px;
   --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -36,39 +39,9 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
   --spring: cubic-bezier(.34, 1.4, .64, 1);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0A0C11; --bg-2: #12151D; --bg-78: rgba(10,12,17,.78); --bg-72: rgba(10,12,17,.72); --bg-86: rgba(10,12,17,.86);
-    --glass: rgba(255,255,255,.065); --glass-strong: rgba(255,255,255,.12); --glass-soft: rgba(255,255,255,.04); --glass-solid: #191C24;
-    --line: rgba(255,255,255,.08);
-    --ink: #EEF1F7; --muted: #B3BACA; --faint: #7B8293;
-    --solid: #EEF1F7; --on-solid: #0F1218;
-    --der: #87A7FF; --die: #FF7E98; --das: #4FD49B;
-    --der-glow: rgba(90,130,255,.30); --die-glow: rgba(255,90,130,.18); --das-glow: rgba(60,210,140,.15);
-    --gold: #F5B451; --gold-glow: rgba(245,170,70,.28);
-    --ok: #4FD49B; --bad: #FF7E98;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.45);
-    --shadow-lift: 0 2px 4px rgba(0,0,0,.35), 0 24px 56px rgba(0,0,0,.55);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0A0C11; --bg-2: #12151D; --bg-78: rgba(10,12,17,.78); --bg-72: rgba(10,12,17,.72); --bg-86: rgba(10,12,17,.86);
-  --glass: rgba(255,255,255,.065); --glass-strong: rgba(255,255,255,.12); --glass-soft: rgba(255,255,255,.04); --glass-solid: #191C24;
-  --line: rgba(255,255,255,.08);
-  --ink: #EEF1F7; --muted: #B3BACA; --faint: #7B8293;
-  --solid: #EEF1F7; --on-solid: #0F1218;
-  --der: #87A7FF; --die: #FF7E98; --das: #4FD49B;
-  --der-glow: rgba(90,130,255,.30); --die-glow: rgba(255,90,130,.18); --das-glow: rgba(60,210,140,.15);
-  --gold: #F5B451; --gold-glow: rgba(245,170,70,.28);
-  --ok: #4FD49B; --bad: #FF7E98;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px rgba(0,0,0,.45);
-  --shadow-lift: 0 2px 4px rgba(0,0,0,.35), 0 24px 56px rgba(0,0,0,.55);
-  color-scheme: dark;
-}
 * { box-sizing: border-box; }
 html, body { min-height: 100%; }
-body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; }
+body { background: var(--sky-low) radial-gradient(130% 90% at 50% -10%, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-low) 100%) fixed; color: var(--ink); font: 15px/1.55 var(--font-ui); -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
 ::selection { background: var(--der-glow); }
 button, input, select { font: inherit; color: inherit; }
@@ -82,13 +55,14 @@ p { margin: 0; }
 .eyebrow { font: 700 12px/1.3 var(--font-display); color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
 .num { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
 
-/* ---------- the room: three article lamps drifting behind the glass ---------- */
-.ambient { position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+/* ---------- the night sky: star canvas (sky.js) over three drifting article nebulae ---------- */
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.ambient { position: fixed; inset: -20vmax; z-index: -2; pointer-events: none; opacity: .85;
   background:
     radial-gradient(36vmax 32vmax at 80% 18%, var(--der-glow), transparent 70%),
     radial-gradient(30vmax 26vmax at 12% 72%, var(--die-glow), transparent 70%),
     radial-gradient(28vmax 24vmax at 58% 96%, var(--das-glow), transparent 70%),
-    radial-gradient(60vmax 50vmax at 50% 50%, var(--bg-2), transparent 75%);
+    radial-gradient(60vmax 50vmax at 50% 50%, rgba(40,50,110,.18), transparent 75%);
   animation: drift 40s ease-in-out infinite alternate; }
 @keyframes drift { 0% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-4vmax,3vmax,0) scale(1.06); } 100% { transform: translate3d(3vmax,-2vmax,0) scale(.98); } }
 
@@ -146,10 +120,33 @@ input:focus, select:focus { outline: none; background: var(--glass-strong); box-
 .wd { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; }
 .wd .a { font-weight: 800; }
 
+/* ---------- greeting: the home page opens onto the open sky ---------- */
+.greet { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  min-height: clamp(260px, 38vh, 360px); justify-content: flex-end; padding: 34px 6px 10px; animation: rise .9s var(--ease) both; }
+.greet-date { font: 700 12px/1.3 var(--font-display); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); opacity: .9; }
+.greet-hi { font: 800 clamp(38px, 10vw, 62px)/1.02 var(--font-display); letter-spacing: -0.045em; text-wrap: balance;
+  background: linear-gradient(180deg, #FFFFFF 25%, #B9C6FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 28px rgba(150,170,255,.25)); }
+.greet-name { all: unset; cursor: pointer; border-radius: 8px; }
+.greet-name:focus-visible { outline: 2px solid var(--der); outline-offset: 3px; }
+.greet-ru { font: 600 17px/1.35 var(--font-display); color: var(--muted); }
+.greet-line { font-size: 14.5px; color: var(--ink); opacity: .82; max-width: 46ch; }
+.greet-ask { border: 0; padding: 7px 14px; border-radius: 999px; background: var(--glass); color: var(--ink);
+  font: 600 13px var(--font-ui); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); transition: background-color .25s var(--ease); }
+.greet-ask:hover { background: var(--glass-strong); }
+.greet-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; }
+.greet-form input { flex: 1 1 160px; min-width: 0; padding: 10px 14px; border: 0; border-radius: 14px; background: var(--glass-strong); color: var(--ink); }
+.greet-quote { margin: 14px 0 0; padding: 12px 16px 13px; border-radius: var(--r-s); background: var(--glass-soft);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; row-gap: 3px; align-items: center; max-width: 100%; }
+.greet-quote-k { grid-column: 1 / -1; font: 700 11px/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+.greet-quote blockquote { margin: 0; font: 700 16px/1.35 var(--font-display); letter-spacing: -0.01em; }
+.greet-quote figcaption { grid-column: 1 / -1; font-size: 13px; color: var(--muted); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
 /* ---------- home wall ---------- */
 .hero { padding: 24px 22px; display: flex; flex-direction: column; gap: 16px;
   background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 60%), var(--glass); }
-.hero h1 { font-size: clamp(28px, 6vw, 38px); }
+.hero h1, .hero h2 { font-size: clamp(26px, 5.6vw, 34px); }
 .hero-steps { display: flex; gap: 6px; flex-wrap: wrap; }
 .hero-steps span { font: 700 12px var(--font-display); padding: 5px 11px; border-radius: 999px; background: var(--glass-soft); color: var(--muted); }
 .hero-steps span.on { background: var(--solid); color: var(--on-solid); }
@@ -688,7 +685,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 <script src="dialog-data.js"></script>
 <script src="dialog.js"></script>
 <script src="builder-data.js"></script>
-<script src="builder.js"></script><script src="basics-data.js"></script><script src="basics.js"></script><script src="letters-data.js"></script><script src="letters-check.js"></script><script src="letters.js"></script><script src="a2prep-data.js"></script><script src="a2prep.js"></script>
+<script src="builder.js"></script><script src="basics-data.js"></script><script src="basics.js"></script><script src="letters-data.js"></script><script src="letters-check.js"></script><script src="letters.js"></script><script src="a2prep-data.js"></script><script src="a2prep.js"></script><script src="sky.js"></script>
 <script src="guide.js"></script>
 
 <script src="install.js"></script>

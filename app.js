@@ -392,6 +392,7 @@
     const wordsPct = Math.round((started / WORDS.length) * 100);
 
     return `
+      ${window.DW_greeting ? window.DW_greeting() : ''}
       ${heroCard(next)}
       ${due ? `<a class="cta-due" href="#review"><span>Повторить ${due} ${plural(due, 'слово', 'слова', 'слов')}<small>Пора освежить — так они останутся в памяти</small></span>${ARROW}</a>` : ''}
       <section class="wall" aria-label="Статистика">
@@ -430,13 +431,13 @@
 
   function heroCard(next) {
     if (!next) {
-      return `<section class="panel hero"><p class="eyebrow">Все уроки пройдены</p><h1>Курс A1.1 – B1.2 завершён</h1>
+      return `<section class="panel hero"><p class="eyebrow">Все уроки пройдены</p><h2>Курс A1.1 – B1.2 завершён</h2>
         <p class="muted">Повторяйте слова и проходите наборы «Слова уровня», чтобы ничего не забыть.</p></section>`;
     }
     const st = unitSteps(next);
     return `<section class="panel hero">
       <p class="eyebrow">${next.level} · Урок ${next.num}</p>
-      <h1>${esc(next.t)}</h1>
+      <h2>${esc(next.t)}</h2>
       <div class="hero-steps"><span class="${st.w ? 'on' : ''}">Слова</span><span class="${st.g ? 'on' : ''}">Грамматика</span><span class="${st.s ? 'on' : ''}">Предложения</span></div>
       <p class="muted">${unitStepText(next)}</p>
       <div class="row"><a class="btn primary" href="#unit-${next.id}">${unitStarted(next) ? 'Продолжить урок' : 'Начать урок'} ${ARROW}</a>${next === UNITS[0] && !unitStarted(next) ? '<a class="btn ghost" href="#placement">Уже знаю немецкий — тест на уровень</a>' : ''}</div>
