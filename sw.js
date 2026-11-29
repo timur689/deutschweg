@@ -70,7 +70,10 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin === location.origin) {
-    if (req.mode === 'navigate') {
+    // Страницу приложения подставляем только для адресов самого приложения: файлы вроде
+    // Deutschweg.mobileconfig должны скачиваться с сервера, а не открывать Deutschweg.
+    const appPage = url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+    if (req.mode === 'navigate' && appPage) {
       e.respondWith(caches.match('./index.html').then((hit) => hit || fetch(req)));
       return;
     }
