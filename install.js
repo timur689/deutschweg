@@ -1,5 +1,5 @@
 /* Установка и «поделиться» для веб-версии (GitHub Pages): кнопка установки, подсказки по устройствам,
-   QR-код со ссылкой и баннер на главной. В версии для claude.ai не подключается. */
+   QR-код со ссылкой и кнопка «Скачать приложение» на главной. В версии для claude.ai не подключается. */
 (() => {
   'use strict';
   const D = window.DW;
@@ -10,7 +10,6 @@
   const PROFILE_URL = `${SITE_URL}Deutschweg.mobileconfig`;
   const QR_SIZE = 33;
   const QR_PATH = 'M2 2h7v1h-7zM12 2h2v1h-2zM16 2h2v1h-2zM20 2h2v1h-2zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM13 3h5v1h-5zM22 3h1v1h-1zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM19 4h2v1h-2zM22 4h1v1h-1zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM13 5h2v1h-2zM17 5h1v1h-1zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h1v1h-1zM16 6h5v1h-5zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h4v1h-4zM17 7h6v1h-6zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM12 9h1v1h-1zM16 9h1v1h-1zM19 9h1v1h-1zM2 10h1v1h-1zM5 10h1v1h-1zM7 10h2v1h-2zM10 10h2v1h-2zM13 10h2v1h-2zM21 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM12 11h1v1h-1zM14 11h2v1h-2zM18 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM27 11h1v1h-1zM30 11h1v1h-1zM3 12h1v1h-1zM7 12h2v1h-2zM11 12h2v1h-2zM15 12h2v1h-2zM20 12h3v1h-3zM25 12h5v1h-5zM4 13h1v1h-1zM6 13h2v1h-2zM10 13h3v1h-3zM15 13h3v1h-3zM20 13h2v1h-2zM23 13h3v1h-3zM28 13h2v1h-2zM2 14h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM10 14h4v1h-4zM16 14h4v1h-4zM24 14h2v1h-2zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h2v1h-2zM5 15h3v1h-3zM9 15h1v1h-1zM11 15h2v1h-2zM14 15h2v1h-2zM21 15h2v1h-2zM4 16h1v1h-1zM6 16h4v1h-4zM12 16h2v1h-2zM15 16h2v1h-2zM22 16h3v1h-3zM26 16h5v1h-5zM3 17h2v1h-2zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM19 17h3v1h-3zM23 17h2v1h-2zM26 17h2v1h-2zM29 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h3v1h-3zM15 18h1v1h-1zM19 18h2v1h-2zM22 18h1v1h-1zM29 18h1v1h-1zM3 19h2v1h-2zM6 19h2v1h-2zM15 19h2v1h-2zM18 19h2v1h-2zM24 19h2v1h-2zM27 19h1v1h-1zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM8 20h3v1h-3zM13 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM25 20h2v1h-2zM29 20h2v1h-2zM4 21h2v1h-2zM7 21h1v1h-1zM12 21h3v1h-3zM16 21h1v1h-1zM18 21h9v1h-9zM29 21h2v1h-2zM2 22h1v1h-1zM6 22h1v1h-1zM8 22h3v1h-3zM14 22h1v1h-1zM22 22h5v1h-5zM28 22h1v1h-1zM10 23h2v1h-2zM13 23h2v1h-2zM16 23h1v1h-1zM18 23h2v1h-2zM21 23h2v1h-2zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM12 24h2v1h-2zM22 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM29 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h2v1h-2zM13 25h2v1h-2zM16 25h3v1h-3zM22 25h1v1h-1zM26 25h5v1h-5zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM11 26h4v1h-4zM19 26h1v1h-1zM22 26h5v1h-5zM29 26h2v1h-2zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM10 27h4v1h-4zM19 27h1v1h-1zM22 27h8v1h-8zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM11 28h1v1h-1zM14 28h2v1h-2zM19 28h1v1h-1zM21 28h3v1h-3zM26 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h3v1h-3zM15 29h1v1h-1zM17 29h9v1h-9zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h2v1h-2zM13 30h3v1h-3zM18 30h2v1h-2zM21 30h3v1h-3zM25 30h2v1h-2zM29 30h1v1h-1z';
-  const DISMISS_KEY = 'dw-install-banner-hidden';
 
   const ua = navigator.userAgent || '';
   const IS_ANDROID = /Android/i.test(ua);
@@ -23,9 +22,8 @@
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; refreshIfVisible(); });
   window.addEventListener('appinstalled', () => { installPrompt = null; refreshIfVisible(); });
 
-  const readHidden = () => { try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (e) { return false; } };
-  const writeHidden = () => { try { localStorage.setItem(DISMISS_KEY, '1'); } catch (e) { /* без хранилища баннер просто вернётся */ } };
-  const onHome = () => ['', '#', '#path'].includes(location.hash);
+  let profileAsked = false;
+  const onHome = () => !!document.querySelector('#app > .home');
   function refreshIfVisible() { if (location.hash === '#install' || onHome()) D.render(); }
 
   const SHARE_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></svg>';
@@ -34,7 +32,12 @@
   const IOS_STEPS = `<ol><li>Откройте эту страницу в <b>Safari</b>.</li>
     <li>Нажмите «Поделиться» ${SHARE_ICON} внизу экрана (в новом Safari — сначала <b>⋯</b>, потом «Поделиться»).</li>
     <li>Пролистайте меню вниз и выберите <b>«На экран „Домой"»</b> → <b>«Добавить»</b>.</li></ol>`;
-  const IOS_PROFILE = `<p class="small muted">Нет такого пункта? Скачайте <a href="${PROFILE_URL}">значок-профиль</a>: Safari спросит про загрузку → «Разрешить». Затем откройте <b>Настройки → «Профиль загружен» → Установить</b>. Если файл скачался, откройте его в приложении «Файлы» → «Загрузки».</p>`;
+  const IOS_PROFILE_STEPS = `<ol><li>В Safari нажмите <b>«Скачать приложение»</b> → Safari спросит про загрузку → <b>«Разрешить»</b>.</li>
+    <li>Откройте <b>Настройки</b> → вверху <b>«Профиль загружен»</b> → <b>«Установить»</b> → код-пароль → <b>«Установить»</b>.</li>
+    <li>Значок <b>Deutschweg</b> появится на главном экране и откроет приложение на весь экран.</li></ol>
+    <p class="small muted">Если файл попал в «Файлы» → «Загрузки», нажмите на него там, а потом зайдите в Настройки. Скачивать нужно в <b>Safari</b>.</p>`;
+  const IOS_PROFILE = `<div class="row"><button class="btn primary" data-act="inst-get">⬇ Скачать приложение</button></div>${IOS_PROFILE_STEPS}`;
+  const AFTER_PROFILE = '<p class="small"><b>Файл скачан?</b> Откройте <b>Настройки</b> → «Профиль загружен» → «Установить».</p>';
   const ANDROID_STEPS = `<ol><li>Откройте эту страницу в <b>Chrome</b>.</li>
     <li>Нажмите <b>⋮</b> в правом верхнем углу.</li>
     <li>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</li></ol>`;
@@ -45,7 +48,7 @@
     if (isInstalled()) return '<p><span class="pill ok">Приложение установлено</span></p><p class="small muted">Оно открывается со значка и работает без интернета.</p>';
     const warn = IN_APP_BROWSER ? '<p class="small"><b>Страница открыта внутри мессенджера.</b> Нажмите ⋯ и выберите «Открыть в браузере» — установить можно только оттуда.</p>' : '';
     if (installPrompt) return `${warn}<div class="row"><button class="btn primary" data-act="inst-prompt">Установить приложение</button></div><p class="small muted">Появится значок на главном экране, приложение будет открываться отдельно и работать без интернета.</p>`;
-    if (IS_IOS) return warn + IOS_STEPS + IOS_PROFILE;
+    if (IS_IOS) return `${warn}${IOS_PROFILE}${profileAsked ? AFTER_PROFILE : ''}<details><summary class="small">Другой способ: через «Поделиться»</summary>${IOS_STEPS}</details>`;
     if (IS_ANDROID) return warn + ANDROID_STEPS;
     return warn + DESKTOP_STEPS;
   }
@@ -66,7 +69,7 @@
         ${shareMsg ? `<p class="small">${esc(shareMsg)}</p>` : ''}
       </section>
       <section class="panel rule-body"><h2>Другие устройства</h2>
-        <details><summary><b>iPhone и iPad</b></summary>${IOS_STEPS}${IOS_PROFILE}</details>
+        <details><summary><b>iPhone и iPad</b></summary>${IOS_PROFILE_STEPS}<p class="small">Файл: <a href="${PROFILE_URL}">${esc(PROFILE_URL)}</a></p><p class="small"><b>Или через «Поделиться»:</b></p>${IOS_STEPS}</details>
         <details><summary><b>Android</b></summary>${ANDROID_STEPS}</details>
         <details><summary><b>Компьютер</b></summary>${DESKTOP_STEPS}</details>
         <p class="small muted">Прогресс хранится на каждом устройстве отдельно. Перенести его можно в <a href="#stats">Статистике → «Перенос прогресса»</a>.</p>
@@ -74,18 +77,28 @@
     </div>`;
   }
 
-  /* Баннер на главной: пока приложение не установлено и баннер не закрыт. */
-  function injectBanner() {
-    if (!onHome() || isInstalled() || readHidden() || document.getElementById('instBanner')) return;
-    const app = document.getElementById('app');
-    if (!app || !app.firstElementChild) return;
-    const el = document.createElement('section');
-    el.id = 'instBanner';
-    el.className = 'panel row';
-    el.style.cssText = 'justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px';
-    el.innerHTML = `<span><b>Установите Deutschweg</b><br><span class="small muted">Значок на экране, работает без интернета</span></span>
-      <span class="row" style="gap:6px;flex-wrap:nowrap"><a class="btn primary small" href="#install">Установить</a><button class="icon-btn" data-act="inst-hide" aria-label="Скрыть" title="Скрыть">✕</button></span>`;
-    app.insertBefore(el, app.firstElementChild);
+  /* Кнопка «Скачать приложение» на главной: видна, пока приложение не установлено. */
+  const DOWNLOAD_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+  function injectGetButton() {
+    const go = document.querySelector('#app > .home .home-go');
+    if (!go || isInstalled() || document.getElementById('instGet')) return;
+    const el = document.createElement('div');
+    el.id = 'instGet';
+    el.innerHTML = `<button class="home-due home-get" data-act="inst-get"><span>Скачать приложение<small>Значок на экране · без интернета</small></span>${DOWNLOAD_ICON}</button>${profileAsked && IS_IOS ? AFTER_PROFILE : ''}`;
+    go.appendChild(el);
+  }
+
+  /* iPhone: скачиваем профиль со значком. Android и компьютер: окно установки браузера, если оно есть;
+     иначе — страница с подсказками для этого устройства. */
+  function getApp() {
+    if (IS_IOS && !IN_APP_BROWSER) {
+      profileAsked = true;
+      D.render();
+      location.href = PROFILE_URL;
+      return;
+    }
+    if (installPrompt) { promptInstall(); return; }
+    location.hash = '#install';
   }
 
   async function shareLink() {
@@ -111,8 +124,8 @@
       'inst-prompt': () => promptInstall(),
       'inst-share': () => shareLink(),
       'inst-copy': () => copyLink(),
-      'inst-hide': () => { writeHidden(); const b = document.getElementById('instBanner'); if (b) b.remove(); },
+      'inst-get': () => getApp(),
     },
-    hooks: { afterRender: injectBanner },
+    hooks: { afterRender: injectGetButton },
   });
 })();
