@@ -688,8 +688,7 @@
   /* ---------- вид: словарь ---------- */
   function renderDict() {
     return `<div class="stack">
-      ${subnav('words', 'dict')}
-      <div class="stack" style="gap:6px"><h1>Словарь</h1><p class="muted">Все ${WORDS.length} слов курса. Нажмите на значок звука, чтобы послушать слово. Перевести своё слово или фразу — во вкладке «Переводчик».</p></div>
+      <div class="stack" style="gap:6px"><h1>Словарь</h1><p class="muted">Все ${WORDS.length} слов курса. Нажмите на значок звука, чтобы послушать слово. Перевести своё слово или фразу — во вкладке <a href="#translate">«Перевод»</a>.</p></div>
       <div class="toolbar">
         <input id="dictSearch" type="search" placeholder="Поиск по-немецки или по-русски" value="${esc(ui.dictQuery)}" aria-label="Поиск">
         <select id="dictLevel" aria-label="Уровень"><option value="all">Все уровни</option><option value="my" ${ui.dictLevel === 'my' ? 'selected' : ''}>Мои слова</option>${LEVELS.map((l) => `<option value="${l.id}" ${ui.dictLevel === l.id ? 'selected' : ''}>${l.id}</option>`).join('')}</select>
@@ -1270,7 +1269,6 @@
   /* Переключатель между соседними экранами одной вкладки. items: [[hash, подпись], …]. */
   const SUBNAV = {
     grammar: [['rules', 'Правила'], ['guide', 'Шпаргалки']],
-    words: [['dict', 'Словарь'], ['translate', 'Переводчик']],
   };
   function subnav(group, active) {
     const items = SUBNAV[group] || [];
