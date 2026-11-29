@@ -688,7 +688,7 @@
   /* ---------- вид: словарь ---------- */
   function renderDict() {
     return `<div class="stack">
-      <div class="stack" style="gap:6px"><h1>Словарь</h1><p class="muted">Все ${WORDS.length} слов курса. Нажмите на значок звука, чтобы послушать слово. Перевести своё слово или фразу — во вкладке <a href="#translate">«Перевод»</a>.</p></div>
+      <div class="stack" style="gap:6px"><h1>Словарь</h1><p class="muted">Все ${WORDS.length} слов курса. Нажмите на значок звука, чтобы послушать слово. Перевести своё слово или фразу — во вкладке <a href="#translate">«Перевод»</a>. Проверить, какие слова вы уже знаете, — в <a href="#wordcheck">«Проверке всех слов»</a>.</p></div>
       <div class="toolbar">
         <input id="dictSearch" type="search" placeholder="Поиск по-немецки или по-русски" value="${esc(ui.dictQuery)}" aria-label="Поиск">
         <select id="dictLevel" aria-label="Уровень"><option value="all">Все уровни</option><option value="my" ${ui.dictLevel === 'my' ? 'selected' : ''}>Мои слова</option>${LEVELS.map((l) => `<option value="${l.id}" ${ui.dictLevel === l.id ? 'selected' : ''}>${l.id}</option>`).join('')}</select>
@@ -1283,7 +1283,7 @@
     getExt: (key) => asObj(state.ext)[key],
     importState: (raw) => { state = mergeState(state, normalizeState(raw)); commit(); },
     exportState: () => JSON.stringify(state),
-    checkSentence, markSentence, hintWords, sentenceForm,
+    checkSentence, markSentence, hintWords, sentenceForm, checkTyped,
     esc, shuffle, plural, dayKey, addDays, startOfDay, wordHtml, wordExtra, wordStatus, speak, speakBtn,
     countAnswer, commit, render, subnav, nextUnit, unitSteps,
     countResult: (ok) => { countAnswer(); if (ok) { const k = dayKey(); state.ok = { ...asObj(state.ok), [k]: (asObj(state.ok)[k] || 0) + 1 }; } }, streak, dueWords, startedWords, startWordSession,

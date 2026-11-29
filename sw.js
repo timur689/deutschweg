@@ -1,5 +1,5 @@
 /* Service worker Deutschweg: файлы приложения хранятся на устройстве, чтобы оно работало без интернета. */
-const CACHE = 'deutschweg-a57242f200fa';
+const CACHE = 'deutschweg-638bc64f0fbf';
 const FILES = [
   "./",
   "./index.html",
@@ -45,6 +45,7 @@ const FILES = [
   "./vocab-b1.js",
   "./vocab2-a.js",
   "./vocab2-b.js",
+  "./wordcheck.js",
   "./icons/apple-touch-icon.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
