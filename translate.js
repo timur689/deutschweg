@@ -229,7 +229,7 @@
     const open = tr.open === i;
     return `<div class="tr-w">
       <button class="tr-w-row" data-act="tr-open" data-i="${i}" aria-expanded="${open}">
-        <span class="tr-w-de" lang="de">${title}${w.inText && w.inText !== de && w.inText !== m?.[2] ? ` <span class="muted small">(${esc(w.inText)})</span>` : ''}</span>
+        <span class="tr-w-de" lang="de">${title}${w.inText && w.inText !== de && w.inText !== (m ? m[2] : undefined) ? ` <span class="muted small">(${esc(w.inText)})</span>` : ''}</span>
         <span class="tr-w-ru small">${esc(w.ru)}</span>
         ${w.kase ? `<span class="st">${esc(w.kase)}</span>` : '<span></span>'}</button>
       ${open ? `<div class="tr-w-body">
@@ -308,8 +308,8 @@
   function insertChar(c) {
     const el = document.getElementById('trInput');
     if (!el) return;
-    const a = el.selectionStart ?? el.value.length;
-    const b = el.selectionEnd ?? el.value.length;
+    const a = (el.selectionStart != null ? el.selectionStart : el.value.length);
+    const b = (el.selectionEnd != null ? el.selectionEnd : el.value.length);
     el.value = el.value.slice(0, a) + c + el.value.slice(b);
     el.focus();
     el.setSelectionRange(a + 1, a + 1);

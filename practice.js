@@ -18,8 +18,8 @@
   function insertInto(id, c) {
     const input = document.getElementById(id) || document.querySelector('[data-uml]');
     if (!input) return;
-    const a = input.selectionStart ?? input.value.length;
-    const b = input.selectionEnd ?? input.value.length;
+    const a = input.selectionStart != null ? input.selectionStart : input.value.length;
+    const b = input.selectionEnd != null ? input.selectionEnd : input.value.length;
     input.value = input.value.slice(0, a) + c + input.value.slice(b);
     input.focus();
     input.setSelectionRange(a + 1, a + 1);

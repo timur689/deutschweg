@@ -66,7 +66,7 @@
 
   /* ---------- утилиты ---------- */
   const $ = (sel) => document.querySelector(sel);
-  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const asObj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
 
   function shuffle(arr) {
@@ -1060,7 +1060,7 @@
     const item = s.items[s.i];
     const key = item.t === 'build' ? `${item.unitId}:${item.idx}` : item.key;
     if (!item.retry) {
-      s.first = { ...s.first, [key]: (s.first[key] ?? true) && ok };
+      s.first = { ...s.first, [key]: (s.first[key] != null ? s.first[key] : true) && ok };
       if (s.kind === 'review' || s.kind === 'extra') gradeWord(item.key, ok);
       else if (item.key) noteWord(item.key, ok);
     }
@@ -1155,8 +1155,8 @@
   function insertChar(c) {
     const input = $('#typeInput');
     if (!input) return;
-    const start = input.selectionStart ?? input.value.length;
-    const end = input.selectionEnd ?? input.value.length;
+    const start = (input.selectionStart != null ? input.selectionStart : input.value.length);
+    const end = (input.selectionEnd != null ? input.selectionEnd : input.value.length);
     input.value = input.value.slice(0, start) + c + input.value.slice(end);
     input.focus();
     input.setSelectionRange(start + 1, start + 1);
