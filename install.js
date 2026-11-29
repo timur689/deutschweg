@@ -15,6 +15,8 @@
   const IS_ANDROID = /Android/i.test(ua);
   const IS_IOS = !IS_ANDROID && (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
   const IN_APP_BROWSER = /Instagram|FBAN|FBAV|Telegram|Line\/|WhatsApp|VK/i.test(ua);
+  const BROWSER = /SamsungBrowser/i.test(ua) ? 'samsung' : /YaBrowser|YaApp/i.test(ua) ? 'yandex'
+    : /Firefox|FxiOS/i.test(ua) ? 'firefox' : /OPR\/|Opera/i.test(ua) ? 'opera' : /EdgA?\//i.test(ua) ? 'edge' : 'chrome';
   const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
   let installPrompt = null;
@@ -23,6 +25,7 @@
   window.addEventListener('appinstalled', () => { installPrompt = null; refreshIfVisible(); });
 
   let profileAsked = false;
+  let hintOpen = false;
   const onHome = () => !!document.querySelector('#app > .home');
   function refreshIfVisible() { if (location.hash === '#install' || onHome()) D.render(); }
 
@@ -41,6 +44,20 @@
   const ANDROID_STEPS = `<ol><li>Откройте эту страницу в <b>Chrome</b>.</li>
     <li>Нажмите <b>⋮</b> в правом верхнем углу.</li>
     <li>Выберите <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</li></ol>`;
+  /* Шаги для браузера, который открыт сейчас: когда сайт не может сам показать окно установки. */
+  const ANDROID_MENU = {
+    chrome: 'Нажмите <b>⋮</b> вверху справа → <b>«Установить приложение»</b> (или «Добавить на главный экран») → <b>«Установить»</b>.',
+    edge: 'Нажмите <b>⋯</b> внизу → <b>«Добавить на телефон»</b> → <b>«Установить»</b>.',
+    samsung: 'Нажмите <b>≡</b> внизу справа → <b>«Добавить страницу на»</b> → <b>«Главный экран»</b>.',
+    yandex: 'Нажмите <b>⋮</b> рядом с адресной строкой → <b>«Добавить ярлык»</b> (или «Установить приложение»).',
+    firefox: 'Нажмите <b>⋮</b> → <b>«Установить»</b> (или «Добавить на главный экран»).',
+    opera: 'Нажмите <b>⋮</b> вверху справа → <b>«Добавить на…»</b> → <b>«Главный экран»</b>.',
+  };
+  function hintBlock() {
+    if (IN_APP_BROWSER) return '<p class="small"><b>Страница открыта внутри мессенджера.</b> Нажмите ⋮ или ⋯ → <b>«Открыть в браузере»</b> и там нажмите «Скачать приложение» ещё раз.</p>';
+    if (IS_ANDROID) return `<p class="small"><b>Последний шаг.</b> ${ANDROID_MENU[BROWSER]} Значок Deutschweg появится на главном экране.</p>`;
+    return '<p class="small"><b>Последний шаг:</b> в Chrome или Edge нажмите значок установки справа в адресной строке (или меню → «Установить Deutschweg»). В Safari на Mac: «Файл» → «Добавить в Dock».</p>';
+  }
   const DESKTOP_STEPS = `<ul><li><b>Chrome, Edge:</b> значок установки справа в адресной строке или меню → «Установить Deutschweg».</li>
     <li><b>Safari на Mac:</b> меню «Файл» → «Добавить в Dock».</li></ul>`;
 
@@ -49,7 +66,7 @@
     const warn = IN_APP_BROWSER ? '<p class="small"><b>Страница открыта внутри мессенджера.</b> Нажмите ⋯ и выберите «Открыть в браузере» — установить можно только оттуда.</p>' : '';
     if (installPrompt) return `${warn}<div class="row"><button class="btn primary" data-act="inst-prompt">Установить приложение</button></div><p class="small muted">Появится значок на главном экране, приложение будет открываться отдельно и работать без интернета.</p>`;
     if (IS_IOS) return `${warn}${IOS_PROFILE}${profileAsked ? AFTER_PROFILE : ''}<details><summary class="small">Другой способ: через «Поделиться»</summary>${IOS_STEPS}</details>`;
-    if (IS_ANDROID) return warn + ANDROID_STEPS;
+    if (IS_ANDROID) return `${warn}<p>${ANDROID_MENU[BROWSER]}</p>`;
     return warn + DESKTOP_STEPS;
   }
 
@@ -84,12 +101,12 @@
     if (!go || isInstalled() || document.getElementById('instGet')) return;
     const el = document.createElement('div');
     el.id = 'instGet';
-    el.innerHTML = `<button class="home-due home-get" data-act="inst-get"><span>Скачать приложение<small>Значок на экране · без интернета</small></span>${DOWNLOAD_ICON}</button>${profileAsked && IS_IOS ? AFTER_PROFILE : ''}`;
+    el.innerHTML = `<button class="home-due home-get" data-act="inst-get"><span>Скачать приложение<small>Значок на экране · без интернета</small></span>${DOWNLOAD_ICON}</button>${profileAsked && IS_IOS ? AFTER_PROFILE : ''}${hintOpen ? `<div class="home-hint">${hintBlock()}</div>` : ''}`;
     go.appendChild(el);
   }
 
-  /* iPhone: скачиваем профиль со значком. Android и компьютер: окно установки браузера, если оно есть;
-     иначе — страница с подсказками для этого устройства. */
+  /* iPhone: скачиваем профиль со значком. Android и компьютер: сразу окно установки браузера, если браузер
+     его уже разрешил; иначе прямо под кнопкой — последний шаг для этого браузера, без перехода на другую страницу. */
   function getApp() {
     if (IS_IOS && !IN_APP_BROWSER) {
       profileAsked = true;
@@ -98,7 +115,8 @@
       return;
     }
     if (installPrompt) { promptInstall(); return; }
-    location.hash = '#install';
+    hintOpen = true;
+    D.render();
   }
 
   async function shareLink() {
