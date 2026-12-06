@@ -763,6 +763,24 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
 .tr-h { width: 100%; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
 @media (max-width: 520px) { .tr-w-row { grid-template-columns: minmax(0, 1fr) auto; } .tr-w-ru { grid-row: 2; grid-column: 1 / -1; } .tr-main { font-size: 19px; } .tr-card.big .tr-de .wd { font-size: 26px; } }
 
+/* ---------- «Грамматика вперемешку» (grammar.js) ---------- */
+.gr-sent { font: 700 24px/1.9 var(--font-display); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.gr-blank, .gr-slot { font: inherit; color: var(--ink); margin: 0 3px; padding: 0 8px; min-width: 3ch; text-align: center;
+  border: 0; border-bottom: 2px solid var(--der); border-radius: 10px 10px 0 0; background: var(--glass-strong); outline: none; }
+.gr-slot { display: inline-block; color: var(--faint); }
+.gr-blank:focus { box-shadow: 0 2px 0 var(--der); }
+.gr-blank.ok, .gr-slot.ok { color: var(--ok); border-color: var(--ok); }
+.gr-blank.bad, .gr-slot.bad { color: var(--bad); border-color: var(--bad); }
+.gr-blank:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.gr-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-height: 60px; padding: 8px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--line); }
+.no-flexgap .gr-line > * + * { margin-left: 8px; }
+.no-flexgap .gr-line > * { margin-bottom: 8px; }
+.gr-line.ok { box-shadow: inset 0 0 0 2px var(--ok); } .gr-line.bad { box-shadow: inset 0 0 0 2px var(--bad); }
+.gr-used { opacity: .25; box-shadow: none; }
+.gr-mark { color: var(--ok); }
+.gr-topics { gap: 8px; }
+@media (max-width: 520px) { .gr-sent { font-size: 20px; } }
+
 /* ---------- inner pages: no backdrop blur over the moving field ----------
    Blur under every panel had to be recomputed on each frame of the field and made scrolling stutter.
    Inner pages get near-solid dark glass instead; the dimmed field still shows between panels. */
@@ -857,7 +875,7 @@ body:not(.is-home) *, body:not(.is-home) *::before, body:not(.is-home) *::after 
 <script src="dialog-data.js"></script>
 <script src="dialog.js"></script>
 <script src="builder-data.js"></script>
-<script src="builder.js"></script><script src="tenses-data.js"></script><script src="tenses.js"></script><script src="basics-data.js"></script><script src="basics.js"></script><script src="letters-data.js"></script><script src="letters-check.js"></script><script src="letters.js"></script><script src="a2prep-data.js"></script><script src="a2prep.js"></script><script src="field.js"></script><script src="home.js"></script>
+<script src="builder.js"></script><script src="tenses-data.js"></script><script src="tenses.js"></script><script src="grammar-data.js"></script><script src="grammar-gen.js"></script><script src="grammar.js"></script><script src="basics-data.js"></script><script src="basics.js"></script><script src="letters-data.js"></script><script src="letters-check.js"></script><script src="letters.js"></script><script src="a2prep-data.js"></script><script src="a2prep.js"></script><script src="field.js"></script><script src="home.js"></script>
 <script src="guide.js"></script>
 
 <script src="install.js"></script>
