@@ -1268,7 +1268,7 @@
 
   /* Переключатель между соседними экранами одной вкладки. items: [[hash, подпись], …]. */
   const SUBNAV = {
-    grammar: [['rules', 'Правила'], ['guide', 'Шпаргалки']],
+    grammar: [['rules', 'Правила'], ['guide', 'Шпаргалки'], ['tables', 'Таблицы']],
   };
   function subnav(group, active) {
     const items = SUBNAV[group] || [];

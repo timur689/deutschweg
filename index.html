@@ -311,6 +311,18 @@ body.boot .fill { animation: rise 1.6s var(--ease) both; }
 .no-flexgap .rule-body ol > * + * { margin-top: 8px; }
 .rule-body .gd-key { padding: 12px 14px; border-radius: 14px; background: rgba(135,167,255,0.12); background: color-mix(in srgb, var(--der) 12%, transparent); box-shadow: inset 3px 0 0 var(--der); }
 .guide-body .tbl th, .guide-body .tbl td { white-space: normal; }
+/* Таблицы (#tables): значки падежа, подписи, подсказки */
+.cs { display: inline-block; font: 700 11px/1 var(--font-display); padding: 3px 7px; border-radius: 999px; vertical-align: 1px; white-space: nowrap; background: var(--glass-strong); color: var(--muted); }
+.cs-a { background: rgba(255,126,152,0.2); background: color-mix(in srgb, var(--die) 20%, transparent); color: var(--ink); }
+.cs-d { background: rgba(135,167,255,0.22); background: color-mix(in srgb, var(--der) 22%, transparent); color: var(--ink); }
+.cs-g { background: rgba(79,212,155,0.22); background: color-mix(in srgb, var(--das) 22%, transparent); color: var(--ink); }
+.tb-body { display: flex; flex-direction: column; gap: 12px; }
+.no-flexgap .tb-body > * + * { margin-top: 12px; }
+.tb-body .tb-cap { margin: 6px 0 0; font: 700 15px var(--font-display); }
+.tb-body .tb-first { font-weight: 600; }
+.tb-tips { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.no-flexgap .tb-tips > * + * { margin-top: 6px; }
+.tb-from { text-decoration: none; }
 @media (max-width: 520px) { .guide-body .tbl th, .guide-body .tbl td { padding: 8px 8px; font-size: 13px; overflow-wrap: break-word; } .guide-body .tbl th { font-size: 10px; } }
 a.lv { text-decoration: none; color: inherit; }
 [id^="gd-lvl-"] { scroll-margin-top: 96px; }
@@ -877,6 +889,8 @@ body:not(.is-home) *, body:not(.is-home) *::before, body:not(.is-home) *::after 
 <script src="builder-data.js"></script>
 <script src="builder.js"></script><script src="tenses-data.js"></script><script src="tenses.js"></script><script src="grammar-data.js"></script><script src="grammar-gen.js"></script><script src="grammar.js"></script><script src="basics-data.js"></script><script src="basics.js"></script><script src="letters-data.js"></script><script src="letters-check.js"></script><script src="letters.js"></script><script src="a2prep-data.js"></script><script src="a2prep.js"></script><script src="field.js"></script><script src="home.js"></script>
 <script src="guide.js"></script>
+<script src="tables-data.js"></script>
+<script src="tables.js"></script>
 
 <script src="install.js"></script>
 <script>
