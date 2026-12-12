@@ -44,7 +44,9 @@
   function progressLine() {
     const st = D.getState();
     const today = (st.days || {})[D.dayKey()] || 0;
-    const goal = D.DAILY_GOAL;
+    const C = window.DW_DISC;
+    const norm = C ? C.status(D.getExt('disc'), st.days || {}, D.dayKey()) : null;
+    const goal = norm && norm.on ? norm.target : D.DAILY_GOAL;
     const s = D.streak();
     if (today >= goal) return `Цель дня выполнена — ${today} ${plural(today, 'ответ', 'ответа', 'ответов')}. Wunderbar!`;
     const left = goal - today;
