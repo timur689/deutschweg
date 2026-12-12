@@ -28,13 +28,15 @@
 
   function save(next) { D.setExt(EXT_KEY, next); D.commit(); }
 
-  /** Первый запуск — режим включён сразу; потом подводим итоги прошедших дней. */
+  /** Первый запуск — режим включён сразу; потом подводим итоги прошедших дней.
+      Только в памяти, без commit: иначе метка «обновлено» при открытии станет новее облака,
+      и старый локальный прогресс перезапишет облачный (app.js, connectRemote). Сохранится с первым ответом. */
   function settle() {
     const raw = D.getExt(EXT_KEY);
-    if (!raw) { save(C.enable({}, today(), C.DEFAULT_GOAL)); return; }
+    if (!raw) { D.setExt(EXT_KEY, C.enable({}, today(), C.DEFAULT_GOAL)); return; }
     const cur = C.normalize(raw);
     const next = C.settle(cur, days(), today());
-    if (next.upto !== cur.upto || next.goal !== cur.goal || next.debt !== cur.debt) save(next);
+    if (next.upto !== cur.upto || next.goal !== cur.goal || next.debt !== cur.debt) D.setExt(EXT_KEY, next);
   }
 
   const isLocked = (h) => LOCKED.has(h) || LOCKED_PREFIXES.some((p) => h.startsWith(p));
