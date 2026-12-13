@@ -38,6 +38,7 @@
   /* ================= Хаб ================= */
   const HUB = [
     ['Слова', [
+      ['plan', 'Мой план', 'Новые слова и глаголы на сегодня — приложение подбирает само', 'gold'],
       ['basics', 'Самое нужное', 'Верх — низ, лево — право, время, цвета', 'die'],
       ['cards', 'Быстрые карточки', 'Знаю / не знаю — свайпами', 'der'],
       ['articles', 'der · die · das', 'Быстрые раунды на артикли', 'die'],
@@ -160,27 +161,7 @@
   }
 
   /* ================= Спряжение ================= */
-  const VERBS = (window.DE_VERBS || []).map((s) => {
-    const [inf, pres, prat, perf, ru, level] = s.split('|');
-    return { inf, pres: pres.split(','), prat, perf, ru, level };
-  });
-  const AUX = { hat: ['habe', 'hast', 'hat', 'haben', 'habt', 'haben'], ist: ['bin', 'bist', 'ist', 'sind', 'seid', 'sind'] };
-  function pratForms(v) {
-    const [head, ...rest] = v.prat.split(' ');
-    const tail = rest.length ? ` ${rest.join(' ')}` : '';
-    const weak = head.endsWith('e');
-    const longDu = /[dtsßz]$/.test(head);
-    const du = weak ? `${head}st` : `${head}${longDu ? 'est' : 'st'}`;
-    const wir = weak ? `${head}n` : `${head}en`;
-    const ihr = weak ? `${head}t` : `${head}${/[dt]$/.test(head) ? 'et' : 't'}`;
-    return [head, du, head, wir, ihr, wir].map((f) => f + tail);
-  }
-  function perfForms(v) {
-    const [aux, ...part] = v.perf.split(' ');
-    return AUX[aux].map((a) => `${a} ${part.join(' ')}`);
-  }
-  const TENSES = { pres: 'Präsens', prat: 'Präteritum', perf: 'Perfekt' };
-  const formsOf = (v, t) => (t === 'pres' ? v.pres : t === 'prat' ? pratForms(v) : perfForms(v));
+  const { VERBS, TENSES, formsOf } = window.DW_VERBS; // verb-forms.js
 
   let conj = { tense: 'pres', level: 'A1', items: [], i: 0, phase: 'idle', typed: '', ok: 0, last: null, open: null };
   function startConj() {

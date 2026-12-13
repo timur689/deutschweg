@@ -104,6 +104,7 @@
       <div class="home-go">
         <a class="home-cta" href="${go.href}"><span><small>${esc(go.sub)}</small>${go.label}</span>${ARROW}</a>
         ${due ? `<a class="home-due" href="#review"><span>Повторить ${due} ${plural(due, 'слово', 'слова', 'слов')}</span>${ARROW}</a>` : ''}
+        ${window.DW_PLAN ? window.DW_PLAN.homeLinks() : ''}
       </div>
       <nav class="home-tiles" aria-label="Разделы">${TILES.map(([href, t, d, c]) => `<a class="home-tile" href="${href}"><span class="hub-dot" style="background:var(--${c})"></span><b>${t}</b><small>${d}</small></a>`).join('')}</nav>
       <figure class="greet-quote"><span class="greet-quote-k">Spruch des Tages</span>

@@ -60,6 +60,7 @@
     const mist = Object.keys(D.getExt('mist') || {}).length;
     return [
       due ? ['#review', `Повторить ${due} ${plural(due, 'слово', 'слова', 'слов')}`, 'Сначала то, что вот-вот забудется'] : null,
+      ...(window.DW_PLAN ? window.DW_PLAN.normItems() : []),
       next ? [`#unit-${next.id}`, `Урок: ${next.t}`, `${next.level} · урок ${next.num}`] : null,
       ['#grx', 'Грамматика вперемешку', 'Раунд из 12 заданий'],
       mist ? ['#mistakes', `Мои ошибки · ${mist}`, 'Исправить то, что уже не получалось'] : null,
@@ -124,7 +125,11 @@
         ${examLine()}
       </section>
       <div class="sec-head"><h2>${s.met ? 'Если хочется ещё' : 'Что сделать сейчас'}</h2></div>
-      <div class="stack" style="gap:10px">${planItems().map(([href, t, sub], i) => `<a class="${i === 0 && !s.met ? 'home-cta' : 'home-due norm-step'}" href="${href}"><span><small>${esc(sub)}</small>${esc(t)}</span>${ARROW}</a>`).join('')}</div>
+      <div class="stack" style="gap:10px">${planItems().map(([href, t, sub, act], i) => {
+        const cls = i === 0 && !s.met ? 'home-cta' : 'home-due norm-step';
+        const body = `<span><small>${esc(sub)}</small>${esc(t)}</span>${ARROW}`;
+        return act ? `<button class="${cls}" data-act="${act}">${body}</button>` : `<a class="${cls}" href="${href}">${body}</a>`;
+      }).join('')}</div>
       ${s.met ? '<div class="row" style="margin-top:12px"><a class="btn ghost" href="#home">На главную</a></div>' : ''}
       <div class="sec-head"><h2>Дисциплина</h2></div>
       <div class="stack" style="gap:12px">${calendar()}${settings()}</div>`;

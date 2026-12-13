@@ -62,6 +62,9 @@
     });
   });
   const group = (id) => UNIT[id] || PACK[id];
+  /* Порядок курса для подбора новых слов: на каждом уровне сначала уроки, потом наборы. */
+  const GROUPS = Object.freeze(LEVELS.flatMap((L) => [...UNITS.filter((u) => u.level === L.id), ...(LEVEL_PACKS[L.id] || [])])
+    .map((g) => Object.freeze({ id: g.id, t: g.t, level: g.level, isPack: !!g.isPack, keys: g.words.map((w) => w.key) })));
   const groupHref = (g) => (g.isPack ? `#pack-${g.id}` : `#unit-${g.id}`);
 
   /* ---------- утилиты ---------- */
@@ -266,6 +269,13 @@
     state.units = { ...state.units, [id]: { ...(state.units[id] || {}), [step]: 1 } };
   }
   const packDone = (p) => !!(state.units[p.id] || {}).w;
+  /** Урок или набор, все слова которого уже в повторении, отмечается пройденным по словам. Возвращает, было ли изменение. */
+  function markLearnedGroups() {
+    const started = (k) => (state.words[k] || {}).b > 0;
+    const fresh = GROUPS.filter((g) => g.keys.length && !(state.units[g.id] || {}).w && g.keys.every(started));
+    fresh.forEach((g) => setUnitStep(g.id, 'w'));
+    return fresh.length > 0;
+  }
   function levelProgress(L) {
     const units = UNITS.filter((u) => u.level === L.id);
     const packs = LEVEL_PACKS[L.id] || [];
@@ -321,7 +331,7 @@
   let ui = { level: null, dictQuery: '', dictLevel: 'all', dictPos: 'all', artLevel: 'learned', rulesLevel: 'all', confirmReset: false };
 
   /* Расширения (practice.js, reading.js, exam.js, tutor.js) регистрируют свои экраны и действия. */
-  const EXT = { views: {}, prefixes: [], actions: {}, nav: {}, hooks: { input: [], change: [], submit: [], keydown: [], afterRender: [] } };
+  const EXT = { views: {}, prefixes: [], actions: {}, nav: {}, hooks: { input: [], change: [], submit: [], keydown: [], afterRender: [], sessionDone: [] } };
 
   function route() {
     const h = (location.hash || '').replace(/^#/, '');
@@ -780,6 +790,16 @@
     openSession({ kind: 'learn', unitId: groupId, title: `Слова: ${g.t}`, items: [...intro, ...round1, ...round2], back: groupHref(g) });
   }
 
+  /** Новые слова не из одного урока (например, из «Моего плана»): то же знакомство и два круга упражнений. */
+  function startLearnWords(keys, { title, back, tag = null, doneNext = null }) {
+    const words = keys.map((k) => WORD[k]).filter(Boolean);
+    if (!words.length) return;
+    const intro = byArticle(words).map((w, n) => ({ t: 'intro', key: w.key, n: n + 1, of: words.length }));
+    const round1 = shuffle(words).map((w) => makeWordQ(w, w.art ? 'art' : 'de2ru'));
+    const round2 = shuffle(words).map((w) => makeWordQ(w, 'type'));
+    openSession({ kind: 'learn', unitId: null, tag, doneNext, title, items: [...intro, ...round1, ...round2], back });
+  }
+
   function reviewQ(w) {
     const types = w.art ? ['type', 'type', 'art', 'ru2de'] : ['type', 'ru2de', 'de2ru'];
     return makeWordQ(w, types[Math.floor(Math.random() * types.length)]);
@@ -1014,6 +1034,7 @@
       const np = list[list.indexOf(p) + 1];
       nextStep = np ? `<a class="btn primary" href="#pack-${np.id}">Следующий набор</a>` : '';
     }
+    if (typeof s.doneNext === 'function') nextStep = s.doneNext();
     if (u && s.kind === 'build') {
       const nu = UNITS[UNITS.indexOf(u) + 1];
       nextStep = unitDone(u) && nu ? `<a class="btn primary" href="#unit-${nu.id}">Следующий урок</a>` : '';
@@ -1142,9 +1163,11 @@
     const s = session;
     if (s.kind === 'learn') {
       Object.entries(s.first).forEach(([key, ok]) => learnWord(key, ok));
-      setUnitStep(s.unitId, 'w');
+      if (s.unitId) setUnitStep(s.unitId, 'w');
     }
     if (s.kind === 'build') setUnitStep(s.unitId, 's');
+    markLearnedGroups();
+    EXT.hooks.sessionDone.forEach((fn) => fn(s));
     commit();
     session = { ...s, phase: 'done' };
     render();
@@ -1285,7 +1308,7 @@
     exportState: () => JSON.stringify(state),
     checkSentence, markSentence, hintWords, sentenceForm, checkTyped,
     esc, shuffle, plural, dayKey, addDays, startOfDay, wordHtml, wordExtra, wordStatus, speak, speakBtn,
-    countAnswer, commit, render, subnav, nextUnit, unitSteps,
+    countAnswer, commit, render, subnav, nextUnit, unitSteps, GROUPS, startLearnWords,
     countResult: (ok) => { countAnswer(); if (ok) { const k = dayKey(); state.ok = { ...asObj(state.ok), [k]: (asObj(state.ok)[k] || 0) + 1 }; } }, streak, dueWords, startedWords, startWordSession,
     noteMistake: (key, data) => { noteMistake(key, data); commit(); },
     clearMistake: (key) => { clearMistake(key); commit(); },
@@ -1331,6 +1354,7 @@
     document.body.classList.add('boot');
     setTimeout(() => document.body.classList.remove('boot'), 2000);
     getTts();
+    if (markLearnedGroups()) commit();
     render();
     connectRemote();
   }
