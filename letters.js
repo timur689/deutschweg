@@ -68,7 +68,7 @@
       <div class="page-head"><h1>Фразы для писем</h1><p class="muted">Готовые кирпичики: возьмите нужные и подставьте своё. Нажмите на значок, чтобы послушать.</p></div>
       <div class="levels lv-wide" role="group" aria-label="Тон письма">${tabs}</div>
       ${L.phrases.map((g) => `<section class="stack" style="gap:10px"><h2>${esc(g.t)}</h2><section class="panel dict">${(g[phrReg] || []).map(([de, ru]) => `<div class="drow phrase"><div class="wd" lang="de">${esc(de)}</div>
-        <div class="ru small">${esc(ru)}</div><div class="acts">${D.speakBtn(de.replace(/…/g, ''))}</div></div>`).join('')}</section></section>`).join('')}`;
+        <div class="ru small">${esc(ru)}</div><div class="acts">${D.speakBtn(de.replace(/…/g, ''))}${D.noteBtn(de, ru)}</div></div>`).join('')}</section></section>`).join('')}`;
   }
 
   /* ================= тест ================= */

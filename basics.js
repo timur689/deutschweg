@@ -83,12 +83,12 @@
   }
 
   const listBlock = (topic) => `<section class="panel dict">${topic.w.map(([de, ru]) => `<div class="drow"><div class="wd" lang="de">${esc(de)}</div>
-      <div class="ru small">${esc(ru)}</div><div class="acts">${D.speakBtn(de)}</div></div>`).join('')}</section>`;
+      <div class="ru small">${esc(ru)}</div><div class="acts">${D.speakBtn(de)}${D.noteBtn(de, ru)}</div></div>`).join('')}</section>`;
 
   function examplesBlock(topic) {
     if (!topic.ex || !topic.ex.length) return '';
     return `<section class="stack" style="gap:10px"><h2>Примеры</h2><section class="panel dict">${topic.ex.map(([de, ru]) => `<div class="drow phrase"><div class="wd" lang="de">${esc(de)}</div>
-      <div class="ru small">${esc(ru)}</div><div class="acts">${D.speakBtn(de)}</div></div>`).join('')}</section></section>`;
+      <div class="ru small">${esc(ru)}</div><div class="acts">${D.speakBtn(de)}${D.noteBtn(de, ru)}</div></div>`).join('')}</section></section>`;
   }
 
   function quizItem(it, qi) {

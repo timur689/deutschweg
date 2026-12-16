@@ -149,7 +149,7 @@
     return `<div class="session">${sessionTop(Math.round(((it.n - 1) / it.of) * 100), `${it.n} / ${it.of}`)}
       <p class="eyebrow">Новые глаголы · сначала посмотрите</p>
       <div class="card"><div class="prompt"><span class="muted small">Новый глагол — прочитайте формы и послушайте</span>
-          <div class="row" style="gap:6px"><span class="huge" lang="de">${esc(v.inf)}</span>${D.speakBtn(v.inf)}</div>
+          <div class="row" style="gap:6px"><span class="huge" lang="de">${esc(v.inf)}</span>${D.speakBtn(v.inf)}${D.noteBtn(v.inf, v.ru)}</div>
           <span class="ru-big">${esc(v.ru)}</span>
           <span class="small muted" lang="de">er ${esc(v.pres[2])} · er ${esc(V.formsOf(v, 'prat')[2])} · er ${esc(v.perf)}</span></div>
         ${verbTable(v)}
@@ -199,7 +199,7 @@
 
   /* ---------- экран «Мой план» ---------- */
   function wordCards(keys) {
-    return `<div class="words">${keys.map((k) => D.WORD[k]).filter(Boolean).map((w) => `<div class="word"><div>${D.wordHtml(w)}<div class="ru">${esc(w.ru)}</div></div>${D.speakBtn(w.de)}</div>`).join('')}</div>`;
+    return `<div class="words">${keys.map((k) => D.WORD[k]).filter(Boolean).map((w) => `<div class="word"><div>${D.wordHtml(w)}<div class="ru">${esc(w.ru)}</div></div><div class="word-acts">${D.speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}</div></div>`).join('')}</div>`;
   }
 
   function reviewPanel() {
@@ -242,7 +242,7 @@
     }
     return `<section class="panel stack">${head}
       <p class="small muted" style="margin:0">Формы Präsens, Präteritum и Perfekt — сначала таблица, потом упражнения.</p>
-      <div class="words">${o.list.map((v) => `<div class="word"><div><span class="wd" lang="de">${esc(v.inf)}</span><div class="pl">er ${esc(v.pres[2])} · ${esc(v.perf)}</div><div class="ru">${esc(v.ru)}</div></div>${D.speakBtn(v.inf)}</div>`).join('')}</div>
+      <div class="words">${o.list.map((v) => `<div class="word"><div><span class="wd" lang="de">${esc(v.inf)}</span><div class="pl">er ${esc(v.pres[2])} · ${esc(v.perf)}</div><div class="ru">${esc(v.ru)}</div></div><div class="word-acts">${D.speakBtn(v.inf)}${D.noteBtn(v.inf, v.ru)}</div></div>`).join('')}</div>
       <div class="row"><button class="btn primary" data-act="plan-verbs">Учить ${verbsN(o.list.length)} ${ARROW}</button></div></section>`;
   }
 

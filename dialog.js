@@ -87,7 +87,7 @@
   /* ---------- отрисовка ---------- */
   function bubble(m) {
     if (m.who === 'p') {
-      return `<div class="bubble-ai"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><p lang="de" style="flex:1">${esc(m.de)}</p>${D.speakBtn(m.de)}</div>
+      return `<div class="bubble-ai"><div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><p lang="de" style="flex:1">${esc(m.de)}</p>${D.speakBtn(m.de)}${D.noteBtn(m.de, m.ru)}</div>
         <details class="dlg-tr"><summary>перевод</summary><span>${esc(m.ru)}</span></details></div>`;
     }
     if (m.who === 'u') return `<div class="bubble-me"><p lang="de">${esc(m.de)}</p></div>`;

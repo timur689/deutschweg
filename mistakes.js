@@ -99,7 +99,7 @@
     let answer = '';
     if (it.t === 's') {
       const mine = !ms.fb.ok && ms.fb.typed && ms.fb.typed.trim() ? `<span class="small">Ваш вариант: ${D.markSentence(ms.fb.typed, it.de)}</span>` : '';
-      answer = `${mine}<span class="answer">${esc(it.de)} ${D.speakBtn(it.de)}</span>`;
+      answer = `${mine}<span class="answer">${esc(it.de)} ${D.speakBtn(it.de)}${D.noteBtn(it.de, it.ru)}</span>`;
     }
     if (it.t === 'e') answer = `<span class="answer">${window.DE_ERRORS_TOOLS ? window.DE_ERRORS_TOOLS.diffRight(it.item) : esc(it.item[1])}</span><span class="small">${esc(it.item[2])}</span>`;
     return `<div class="fb ${ms.fb.ok ? 'ok' : 'bad'}"><span class="verdict">${ms.fb.ok ? 'Верно! Задание убрано из ошибок.' : 'Пока не получилось — задание останется в списке.'}</span>${ms.fb.msg ? `<span class="small">${esc(ms.fb.msg)}</span>` : ''}${answer}</div>

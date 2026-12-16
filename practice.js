@@ -384,7 +384,7 @@
         <p class="small muted">Тёмная полоса — выучено, светлая — в работе, число справа — всего слов уровня.</p>
         <p class="small">Уроков пройдено: <b>${lessonsDone}</b> из ${D.UNITS.length} · правил сдано: <b>${rulesPassed}</b> из ${Object.keys(D.RULE).length}</p></section>
       <section class="panel stack"><div class="step-head"><h3>Трудные слова</h3>${hard.length ? '<button class="btn primary small" data-act="hard-train">Тренировать</button>' : ''}</div>
-        ${hard.length ? `<div class="dict">${hard.map(({ w, x, r }) => `<div class="drow"><div>${D.wordHtml(w)}</div><div class="ru small">${esc(w.ru)}</div><div class="acts row" style="gap:6px;flex-wrap:nowrap"><span class="st">✗ ${x} · ✓ ${r}</span>${D.speakBtn(w.de)}</div></div>`).join('')}</div>`
+        ${hard.length ? `<div class="dict">${hard.map(({ w, x, r }) => `<div class="drow"><div>${D.wordHtml(w)}</div><div class="ru small">${esc(w.ru)}</div><div class="acts row" style="gap:6px;flex-wrap:nowrap"><span class="st">✗ ${x} · ✓ ${r}</span>${D.speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}</div></div>`).join('')}</div>`
           : '<p class="small muted">Здесь появятся слова, в которых вы ошибаетесь. Пока таких нет.</p>'}</section>
       ${transfer}`;
   }

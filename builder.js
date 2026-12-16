@@ -291,7 +291,7 @@
     const plain = s.plain ? '<span class="small">Засчитано. Лучше писать умлауты: ä, ö, ü, ß — кнопки есть под полем ввода.</span>' : '';
     return `<div class="fb ${s.errs ? 'bad' : 'ok'}" role="status">
         <span class="verdict">${verdict}</span>${mine}
-        <span class="answer"><span lang="de">${esc(text)}</span> ${D.speakBtn(text)}</span>
+        <span class="answer"><span lang="de">${esc(text)}</span> ${D.speakBtn(text)}${D.noteBtn(text, item.ru)}</span>
         <span class="small muted">${esc(item.ru)}</span>${comma}${plain}</div>
       ${notes || rules ? `<section class="stack" style="gap:10px"><span class="eyebrow">Что здесь важно</span>${notes ? `<ul class="sb-notes">${notes}</ul>` : ''}${rules}</section>` : ''}
       <div class="s-actions"><span></span><button class="btn primary" data-act="sb-next" id="sbNext">${last ? 'Итог' : 'Дальше'} ↵</button></div>`;

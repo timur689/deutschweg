@@ -16,6 +16,7 @@
   const FILTERS = [['all', 'Все'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['sein', 'с sein'], ['sep', 'с приставкой'], ['mit', 'с предлогом или падежом']];
   const COVERS = [['', 'Всё открыто'], ['ru', 'Закрыть перевод'], ['forms', 'Закрыть формы']];
   const HEADS = ['Infinitiv', 'er / sie / es', 'Präteritum', 'Perfekt'];
+  const NOUN = /^(der|die|das) ([A-ZÄÖÜ][A-Za-zÄÖÜäöüß-]*)$/;
   const UMLAUTS = ['ä', 'ö', 'ü', 'ß'];
   const BLANK = Object.fromEntries(N.FIELDS.map((f) => [f, '']));
 
@@ -173,7 +174,7 @@
   }
   function myRow(it) {
     if (form && form.id === it.id) return `<li class="nb-row is-edit">${formHtml()}</li>`;
-    const body = it.k === 'verb' ? verbBody(it, true) : `<p class="nb-phrase" lang="de">${esc(it.de)}</p>${it.ru ? `<p class="nb-ru">${cell(it, 'ru', esc(it.ru), true)}</p>` : ''}`;
+    const body = it.k === 'verb' ? verbBody(it, true) : `<p class="nb-phrase" lang="de">${esc(it.de).replace(NOUN, '<span class="a-$1">$1</span> $2')}</p>${it.ru ? `<p class="nb-ru">${cell(it, 'ru', esc(it.ru), true)}</p>` : ''}`;
     return `<li class="nb-row"><button class="nb-mark" data-act="nb-edit" data-id="${esc(it.id)}" aria-label="Изменить: ${esc(it.de)}" title="Изменить">${PEN}</button>
       <div class="nb-body">${body}${it.note ? `<p class="nb-note">${esc(it.note)}</p>` : ''}</div>${D.speakBtn(it.de)}</li>`;
   }
@@ -196,6 +197,7 @@
       <div class="nb-title"><div class="page-head"><h1>Моя тетрадь</h1><p class="muted">${total ? `${total} ${plural(total, 'запись', 'записи', 'записей')}. Закройте перевод или формы и проверьте себя.` : 'Глаголы, фразы и заметки, которые нужны именно вам.'}</p></div>
         ${total && !adding ? `<button class="btn primary" data-act="nb-new">${PLUS} Записать</button>` : ''}</div>
       ${adding ? `<section class="panel nb-page is-form">${formHtml()}</section>` : ''}
+      ${total && !adding && window.DW_NOTE_TRAIN ? window.DW_NOTE_TRAIN.panel() : ''}
       ${total ? `${tools}<div id="nbPages" class="stack">${myPages()}</div>` : (adding ? '' : emptyPage())}`;
   }
 
@@ -205,7 +207,7 @@
     const el = document.getElementById('nbUndo');
     if (el) el.remove();
   }
-  function showUndo(item) {
+  function showUndo(item, after = rerender) {
     hideUndo();
     const el = document.createElement('div');
     el.id = 'nbUndo';
@@ -216,7 +218,7 @@
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.textContent = 'Вернуть';
-    btn.addEventListener('click', () => { save(N.restore(notebook(), item)); hideUndo(); rerender(); });
+    btn.addEventListener('click', () => { save(N.restore(notebook(), item)); hideUndo(); after(); });
     el.append(text, btn);
     document.body.appendChild(el);
     undoTimer = setTimeout(hideUndo, UNDO_MS);
@@ -252,6 +254,9 @@
     rerender();
   }
   document.addEventListener('focusin', (ev) => { if (ev.target.dataset && ev.target.dataset.nbField) lastField = ev.target.id; });
+
+  /* Для тренировки (notebook-train.js) и кнопок «В тетрадь» (notebook-take.js). */
+  window.DW_NOTE = Object.freeze({ load: notebook, save, VERB_BY, caseBadges, showUndo, hideUndo });
 
   D.register({
     views: { notebook: renderMine, 'nb-verbs': renderCatalog },

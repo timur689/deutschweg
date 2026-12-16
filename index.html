@@ -358,7 +358,7 @@ a.lv { text-decoration: none; color: inherit; }
 .no-flexgap .session > * + * { margin-top: 16px; }
 .s-top { display: flex; align-items: center; gap: 12px; }
 .no-flexgap .s-top > * + * { margin-left: 12px; }
-.s-top .icon-btn { width: 40px; height: 40px; }
+.s-top .icon-btn { width: 40px; height: 40px; text-decoration: none; }
 .track { flex: 1; height: 10px; border-radius: 10px; background: var(--glass-soft); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
 .track i { display: block; height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--der), var(--die), var(--das)); transition: width .5s var(--ease); }
 .s-count { font: 700 13px var(--font-display); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -902,6 +902,18 @@ body:not(.is-home) *, body:not(.is-home) *::before, body:not(.is-home) *::after 
 .nb-del { color: var(--bad); }
 .nb-msg:empty { display: none; }
 .nb-msg { color: var(--bad); }
+.nb-train { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+.no-flexgap .nb-train > * + * { margin-left: 14px; }
+.no-flexgap .nb-train > * { margin-bottom: 14px; }
+.nb-train > div { flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px; }
+.no-flexgap .nb-train > div > * + * { margin-top: 4px; }
+.icon-btn.nb-take { background: transparent; box-shadow: none; color: var(--muted); }
+.icon-btn.nb-take:hover { background: var(--glass-strong); color: var(--ink); }
+.icon-btn.nb-take[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
+.icon-btn.nb-take svg { width: 18px; height: 18px; }
+.word-acts { flex: none; display: flex; flex-direction: column; gap: 4px; }
+.no-flexgap .word-acts > * + * { margin-top: 4px; }
+.acts { white-space: nowrap; }
 .nb-undo { padding: 8px 8px 8px 18px; }
 .nb-undo button { border: 0; border-radius: 999px; padding: 9px 16px; background: var(--on-solid); color: var(--solid); font: 700 13px var(--font-display); }
 @media (max-width: 600px) {
@@ -1025,6 +1037,8 @@ body:not(.is-home) *, body:not(.is-home) *::before, body:not(.is-home) *::after 
 <script src="discipline.js"></script>
 <script src="autoplan.js"></script>
 <script src="notebook.js"></script>
+<script src="notebook-take.js"></script>
+<script src="notebook-train.js"></script>
 
 <script src="install.js"></script>
 <script>

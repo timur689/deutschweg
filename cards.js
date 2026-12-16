@@ -63,7 +63,7 @@
         </div>
         <div class="flash-actions">
           <button class="btn flash-no" data-act="cd-no">← Не знаю</button>
-          ${D.speakBtn(w.de)}
+          <div class="row" style="gap:6px;flex-wrap:nowrap">${D.speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}</div>
           <button class="btn primary flash-yes" data-act="cd-yes">Знаю →</button>
         </div>
         <p class="small muted" style="text-align:center">Свайп вправо — знаю, влево — не знаю</p></div>`;

@@ -61,6 +61,7 @@
     return [
       due ? ['#review', `Повторить ${due} ${plural(due, 'слово', 'слова', 'слов')}`, 'Сначала то, что вот-вот забудется'] : null,
       ...(window.DW_PLAN ? window.DW_PLAN.normItems() : []),
+      ...(window.DW_NOTE_TRAIN ? window.DW_NOTE_TRAIN.normItems() : []),
       next ? [`#unit-${next.id}`, `Урок: ${next.t}`, `${next.level} · урок ${next.num}`] : null,
       ['#grx', 'Грамматика вперемешку', 'Раунд из 12 заданий'],
       mist ? ['#mistakes', `Мои ошибки · ${mist}`, 'Исправить то, что уже не получалось'] : null,

@@ -137,7 +137,7 @@
         <div><span class="wd">${rd.pop.w ? D.wordHtml(rd.pop.w) : esc(rd.pop.de)}</span>
         <div class="small">${rd.pop.ru ? esc(rd.pop.ru) : '<span class="muted">Этого слова нет в словаре курса. Посмотрите «Слова к тексту» ниже.</span>'}</div>
         ${rd.pop.w ? `<div class="small muted">${D.wordExtra(rd.pop.w)}</div>` : ''}</div>
-        <div class="row" style="gap:6px;flex-wrap:nowrap">${D.speakBtn(rd.pop.w ? rd.pop.w.de : rd.pop.de)}
+        <div class="row" style="gap:6px;flex-wrap:nowrap">${D.speakBtn(rd.pop.w ? rd.pop.w.de : rd.pop.de)}${D.noteBtn(rd.pop.w ? rd.pop.w.de : rd.pop.de, rd.pop.ru)}
           ${rd.pop.w ? (((D.getState().words[rd.pop.w.key] || {}).b > 0) ? '<span class="st l">учу</span>' : `<button class="btn primary small" data-act="rd-add" data-k="${esc(rd.pop.w.key)}">В повторение</button>`) : ''}
           <button class="icon-btn" data-act="rd-close" aria-label="Закрыть">✕</button></div></div>` : '';
     return `<a class="back" href="#reading">← Все тексты</a>

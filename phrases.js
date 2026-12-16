@@ -172,7 +172,7 @@
       <div class="page-head"><p class="eyebrow" lang="de">${esc(s.de)}</p><h1>${esc(s.t)}</h1></div>
       <div class="row">${missing ? `<button class="btn primary small" data-act="ph-all" data-id="${s.id}">Добавить все в мои слова</button>` : '<span class="pill ok">Все фразы в ваших словах</span>'}</div>
       <section class="panel dict">${s.p.map(([de, ru]) => `<div class="drow phrase"><div class="wd" lang="de">${esc(de)}</div><div class="ru small">${esc(ru)}</div>
-        <div class="acts row" style="gap:4px;flex-wrap:nowrap">${D.speakBtn(de)}${has(de) ? '<span class="st l">в моих</span>' : `<button class="icon-btn" data-act="ph-add" data-de="${esc(de)}" data-ru="${esc(ru)}" aria-label="Добавить в мои слова" title="В мои слова">${PLUS}</button>`}</div></div>`).join('')}</section>
+        <div class="acts row" style="gap:4px;flex-wrap:nowrap">${D.speakBtn(de)}${D.noteBtn(de, ru)}${has(de) ? '<span class="st l">в моих</span>' : `<button class="icon-btn" data-act="ph-add" data-de="${esc(de)}" data-ru="${esc(ru)}" aria-label="Добавить в мои слова" title="В мои слова">${PLUS}</button>`}</div></div>`).join('')}</section>
       ${next ? `<div class="row"><a class="btn" href="#phr-${next.id}">Дальше: ${esc(next.t)}</a></div>` : ''}`;
   }
 

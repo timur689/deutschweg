@@ -227,7 +227,7 @@
       ${teil1()}${teil2()}${teil3()}
       <div class="sec-head"><h2>Фразы, которые спасают</h2></div>
       ${A.speak.map((g) => `<section class="stack" style="gap:8px"><h3>${esc(g.t)}</h3><section class="panel dict">${g.p.map(([de, ru]) => `<div class="drow phrase"><div class="wd" lang="de">${esc(de)}</div>
-        <div class="ru small">${esc(ru)}</div><div class="acts">${say(de.replace(/…/g, ''))}</div></div>`).join('')}</section></section>`).join('')}`;
+        <div class="ru small">${esc(ru)}</div><div class="acts">${say(de.replace(/…/g, ''))}${D.noteBtn(de, ru)}</div></div>`).join('')}</section></section>`).join('')}`;
   }
 
   /* ================= грамматика ================= */

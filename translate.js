@@ -164,7 +164,7 @@
     const hint = T.genderHint(w);
     const extra = D.wordExtra(w);
     return `<article class="tr-card${big ? ' big' : ''}">
-      <div class="tr-card-head"><div class="tr-de" lang="de">${D.wordHtml(w)}</div><div class="row" style="gap:4px">${D.speakBtn(w.de)}</div></div>
+      <div class="tr-card-head"><div class="tr-de" lang="de">${D.wordHtml(w)}</div><div class="row" style="gap:4px">${D.speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}</div></div>
       <div class="tr-ru">${esc(w.ru)}</div>
       <div class="row tr-tags">${w.art ? `<span class="st a-${w.art}">${{ der: 'мужской род', die: 'женский род', das: 'средний род' }[w.art]}</span>` : ''}${extra ? `<span class="st">${extra}</span>` : ''}${groupLink(w)}${addBtn(w.key, { de: w.key })}</div>
       ${w.example ? `<p class="small" lang="de">${esc(w.example)}</p>` : ''}
@@ -180,7 +180,7 @@
       const [first, ...rest] = res.hits;
       return `<div class="sec-head"><h2>Словарь курса</h2></div>
         ${wordCard(first.w, true)}
-        ${rest.length ? `<div class="panel dict">${rest.map(({ w }) => `<div class="drow"><div>${D.wordHtml(w)}<div class="pl">${D.wordExtra(w)}</div></div><div class="ru small">${esc(w.ru)}</div><div class="acts">${D.speakBtn(w.de)}</div></div>`).join('')}</div>` : ''}`;
+        ${rest.length ? `<div class="panel dict">${rest.map(({ w }) => `<div class="drow"><div>${D.wordHtml(w)}<div class="pl">${D.wordExtra(w)}</div></div><div class="ru small">${esc(w.ru)}</div><div class="acts">${D.speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}</div></div>`).join('')}</div>` : ''}`;
     }
     const rows = res.tokens.map(({ tok, hit, ru, func }) => {
       if (res.lang === 'ru') {
@@ -190,7 +190,7 @@
       if (hit.func) return `<div class="drow"><div lang="de"><b>${esc(tok)}</b></div><div class="small">${esc(hit.func[0])}<div class="pl">${esc(hit.func[1])}</div></div><div></div></div>`;
       const w = hit.w;
       return `<div class="drow"><div lang="de"><b>${esc(tok)}</b>${w ? `<div class="pl">→ ${D.wordHtml(w)}${hit.form ? ` · ${esc(hit.form)}` : ''}</div>` : `<div class="pl">→ ${esc(hit.inf)} · ${esc(hit.form)}</div>`}</div>
-        <div class="ru small">${esc(w ? w.ru : (T.VERBS[hit.inf] || {}).ru || '')}</div><div class="acts">${w ? D.speakBtn(w.de) : ''}</div></div>`;
+        <div class="ru small">${esc(w ? w.ru : (T.VERBS[hit.inf] || {}).ru || '')}</div><div class="acts">${w ? D.speakBtn(w.de) + D.noteBtn(w.de, w.ru) : ''}</div></div>`;
     }).join('');
     return `<div class="sec-head"><h2>Разбор по словам</h2></div>
       <div class="panel dict">${rows}</div>
@@ -235,7 +235,7 @@
       ${open ? `<div class="tr-w-body">
         ${plural || w.forms ? `<p class="small"><span class="muted">${plural}${plural && w.forms ? ' · ' : ''}</span><span lang="de">${esc(w.forms)}</span></p>` : ''}
         ${w.note ? `<p class="tr-note">${esc(w.note)}</p>` : ''}
-        <div class="row" style="gap:6px">${D.speakBtn(head)}${addBtn(head, payload)}</div></div>` : ''}
+        <div class="row" style="gap:6px">${D.speakBtn(head)}${D.noteBtn(head, w.ru)}${addBtn(head, payload)}</div></div>` : ''}
     </div>`;
   }
 
@@ -248,7 +248,7 @@
     const main = toDe ? highlight(r.translation, r.words) : esc(r.translation);
     return `<section class="panel tr-ai stack">
       <div class="row" style="justify-content:space-between"><span class="eyebrow">${toDe ? 'Немецкий' : 'Русский'}${r.level ? ` · уровень ${esc(r.level)}` : ''}</span>
-        <div class="row" style="gap:4px">${toDe ? D.speakBtn(r.translation) : D.speakBtn(tr.aiQ)}<button class="icon-btn" data-act="tr-copy" aria-label="Скопировать перевод" title="Скопировать">⧉</button></div></div>
+        <div class="row" style="gap:4px">${toDe ? D.speakBtn(r.translation) + D.noteBtn(r.translation, tr.aiQ) : D.speakBtn(tr.aiQ) + D.noteBtn(tr.aiQ, r.translation)}<button class="icon-btn" data-act="tr-copy" aria-label="Скопировать перевод" title="Скопировать">⧉</button></div></div>
       <p class="tr-main" ${toDe ? 'lang="de"' : ''}>${main}</p>
       ${toDe && r.words.some((w) => w.art) ? '<p class="small muted"><span class="a a-der">der</span> · <span class="a a-die">die</span> · <span class="a a-das">das</span> — существительные подсвечены цветом рода.</p>' : ''}
       ${r.alternatives.length ? `<div class="stack" style="gap:6px"><h3>Другие варианты</h3>${r.alternatives.map((a) => `<p><span lang="${toDe ? 'de' : 'ru'}"><b>${esc(a.text)}</b></span>${a.note ? ` <span class="small muted">— ${esc(a.note)}</span>` : ''}</p>`).join('')}</div>` : ''}
@@ -257,7 +257,7 @@
       <section class="panel tr-words">${r.words.map(aiWord).join('')}</section>` : ''}
     ${r.grammar.length ? `<div class="sec-head"><h2>Почему так</h2></div><section class="panel stack" style="gap:10px">${r.grammar.map((g) => `<p class="tr-note">${esc(g)}</p>`).join('')}
       ${r.tip ? `<p class="tr-note warn"><b>Совет.</b> ${esc(r.tip)}</p>` : ''}</section>` : ''}
-    ${r.examples.length ? `<div class="sec-head"><h2>Примеры</h2></div><section class="panel stack" style="gap:10px">${r.examples.map((e) => `<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><p lang="de"><b>${esc(e.de)}</b></p><p class="small muted">${esc(e.ru)}</p></div>${D.speakBtn(e.de)}</div>`).join('')}</section>` : ''}
+    ${r.examples.length ? `<div class="sec-head"><h2>Примеры</h2></div><section class="panel stack" style="gap:10px">${r.examples.map((e) => `<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><p lang="de"><b>${esc(e.de)}</b></p><p class="small muted">${esc(e.ru)}</p></div><div class="acts">${D.speakBtn(e.de)}${D.noteBtn(e.de, e.ru)}</div></div>`).join('')}</section>` : ''}
     <section class="panel stack"><h3>Спросить про этот перевод</h3>
       <form class="type-row" data-form="tr-ask"><input id="trAsk" autocomplete="off" placeholder="Например: почему здесь Dativ?" value="${esc(tr.ask)}" aria-label="Вопрос"><button class="btn small" type="submit" ${tr.asking ? 'disabled' : ''}>${tr.asking ? 'Думаю…' : 'Спросить'}</button></form>
       ${tr.answer ? `<div class="tr-answer">${esc(tr.answer).split(/\n+/).map((p) => `<p>${p}</p>`).join('')}</div>` : ''}</section>`;

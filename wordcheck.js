@@ -149,7 +149,7 @@
     const extra = wordExtra(w);
     return `<div class="fb ${ok ? 'ok' : 'bad'}" role="status"><span class="verdict">${ok ? 'Верно!' : 'Не совсем.'}</span>
         ${msg ? `<span class="small">${esc(msg)}</span>` : ''}
-        <span class="answer" lang="de">${wordHtml(w)} ${speakBtn(w.de)}</span>
+        <span class="answer" lang="de">${wordHtml(w)} ${speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}</span>
         <span class="small muted">${extra}${extra ? ' · ' : ''}${esc(w.ru)}</span></div>
       <div class="s-actions"><span class="small muted">Верно ${run.ok} · ошибок ${run.bad}</span><button class="btn primary" data-act="wc-next" id="wcNext">Дальше ↵</button></div>`;
   }
@@ -227,7 +227,7 @@
         <span class="small">${last.left ? `Осталось ${last.left} — продолжите, когда будет время.` : 'Проверка пройдена до конца.'}</span></section>` : '';
     const groups = [...levelIds(), MY].map((id) => [id, bad.filter((w) => w.level === id)]).filter(([, list]) => list.length);
     const list = groups.map(([id, ws]) => `<div class="lvl-head">${esc(levelName(id))} <span>${ws.length}</span></div>
-      <section class="panel dict">${ws.map((w) => `<div class="drow"><div class="wd" lang="de">${wordHtml(w)}</div><div class="ru small">${esc(w.ru)}</div><div class="acts">${speakBtn(w.de)}</div></div>`).join('')}</section>`).join('');
+      <section class="panel dict">${ws.map((w) => `<div class="drow"><div class="wd" lang="de">${wordHtml(w)}</div><div class="ru small">${esc(w.ru)}</div><div class="acts">${speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}</div></div>`).join('')}</section>`).join('');
     const actions = bad.length ? `<div class="row" style="gap:8px">
         <button class="btn primary" data-act="wc-train">Тренировать${bad.length > TRAIN_SIZE ? ` ${TRAIN_SIZE}` : ''}</button>
         <button class="btn" data-act="wc-again">Проверить ещё раз</button>

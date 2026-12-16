@@ -72,7 +72,7 @@
         const st = D.wordStatus(w.key);
         return `<div class="drow"><div>${D.wordHtml(w)}<div class="pl">${D.wordExtra(w)}</div>${w.example ? `<div class="small muted" lang="de">${esc(w.example)}</div>` : ''}</div>
           <div class="ru small">${esc(w.ru)}</div>
-          <div class="acts row" style="gap:4px;flex-wrap:nowrap"><span class="st ${st.cls}">${st.label}</span>${D.speakBtn(w.de)}
+          <div class="acts row" style="gap:4px;flex-wrap:nowrap"><span class="st ${st.cls}">${st.label}</span>${D.speakBtn(w.de)}${D.noteBtn(w.de, w.ru)}
             ${mw.confirm === w.key ? `<button class="btn small" data-act="mw-del" data-k="${esc(w.key)}">Удалить</button>` : `<button class="icon-btn" data-act="mw-ask" data-k="${esc(w.key)}" aria-label="Удалить слово">✕</button>`}</div></div>`;
       }).join('')}</section>` : '<section class="panel empty"><p>Пока пусто. Добавьте первое слово выше или фразу из раздела <a href="#phrases">Разговорник</a>.</p></section>'}`;
   }

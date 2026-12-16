@@ -97,6 +97,9 @@
   const SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   const speakBtn = (text) => `<button class="icon-btn" data-act="speak" data-text="${esc(text)}" aria-label="Произнести: ${esc(text)}" title="Послушать">${SPEAKER}</button>`;
 
+  /** «В тетрадь»: кнопку рисует notebook-take.js, здесь — доступ для всех экранов. */
+  const noteBtn = (de, ru) => (window.DW_TAKE ? window.DW_TAKE.btn(de, ru) : '');
+
   /** Слово с цветным артиклем. */
   function wordHtml(w) {
     if (!w.art) return `<span class="wd">${esc(w.de)}</span>`;
@@ -497,7 +500,7 @@
   function wordGrid(words) {
     return `<div class="words">${byArticle(words).map((w) => {
       const st = wordStatus(w.key);
-      return `<div class="word"><div>${wordHtml(w)}<div class="pl">${wordExtra(w)}</div><div class="ru">${esc(w.ru)}</div>${st.cls ? `<span class="st ${st.cls}">${st.label}</span>` : ''}</div>${speakBtn(w.de)}</div>`;
+      return `<div class="word"><div>${wordHtml(w)}<div class="pl">${wordExtra(w)}</div><div class="ru">${esc(w.ru)}</div>${st.cls ? `<span class="st ${st.cls}">${st.label}</span>` : ''}</div><div class="word-acts">${speakBtn(w.de)}${noteBtn(w.de, w.ru)}</div></div>`;
     }).join('')}</div>`;
   }
 
@@ -679,7 +682,7 @@
     if (!started.length) {
       return `<div class="stack"><h1>Повторение</h1><div class="panel empty">
         <p>Здесь появятся слова, которые вы начали учить. Пройдите шаг «Слова» в первом уроке — и через день они придут на повторение.</p>
-        <p style="margin-top:14px"><a class="btn primary" href="#unit-${UNITS[0].id}">Открыть первый урок</a></p></div></div>`;
+        <p style="margin-top:14px"><a class="btn primary" href="#unit-${UNITS[0].id}">Открыть первый урок</a></p></div>${window.DW_NOTE_TRAIN ? window.DW_NOTE_TRAIN.reviewPanel() : ''}</div>`;
     }
     const upcoming = started.filter((w) => state.words[w.key].d > Date.now()).sort((a, b) => state.words[a.key].d - state.words[b.key].d);
     const nextDue = upcoming[0] ? new Date(state.words[upcoming[0].key].d) : null;
@@ -693,6 +696,7 @@
           : `<h2>На сегодня всё повторено</h2><p class="muted">${nextDue ? `Следующие слова придут ${nextDue.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' })}.` : ''} Можно потренировать изученные слова дополнительно.</p>
              <div class="row"><button class="btn" data-act="review-extra">Тренировать 20 случайных слов</button></div>`}
       </section>
+      ${window.DW_NOTE_TRAIN ? window.DW_NOTE_TRAIN.reviewPanel() : ''}
       <section class="stack" style="gap:10px">
         <h3>Ваши слова</h3>
         <div class="panel dict">${started.slice().sort((a, b) => state.words[a.key].d - state.words[b.key].d).map(dictRow).join('')}</div>
@@ -731,7 +735,7 @@
     const extra = wordExtra(w);
     return `<div class="drow"><div>${wordHtml(w)}<div class="pl"><span class="pos">${POS_SHORT[w.pos] || ''}</span>${extra ? ` · ${extra}` : ''}</div></div>
       <div class="ru small">${esc(w.ru)}</div>
-      <div class="acts row" style="gap:4px;flex-wrap:nowrap"><span class="st ${st.cls}">${st.label}</span>${speakBtn(w.de)}</div></div>`;
+      <div class="acts row" style="gap:4px;flex-wrap:nowrap"><span class="st ${st.cls}">${st.label}</span>${speakBtn(w.de)}${noteBtn(w.de, w.ru)}</div></div>`;
   }
 
   /* ---------- вид: артикли ---------- */
@@ -989,12 +993,12 @@
     const fb = session.fb;
     let answer;
     if (item.t === 'build') {
-      const [de] = UNIT[item.unitId].s[item.idx];
+      const [de, ru] = UNIT[item.unitId].s[item.idx];
       const mine = !fb.ok && fb.typed && fb.typed.trim() ? `<span class="small">Ваш вариант: ${markSentence(fb.typed, de)}</span>` : '';
-      answer = `${mine}<span class="answer">${esc(de)} ${speakBtn(de)}</span>`;
+      answer = `${mine}<span class="answer">${esc(de)} ${speakBtn(de)}${noteBtn(de, ru)}</span>`;
     } else {
       const w = WORD[item.key];
-      answer = `<span class="answer">${wordHtml(w)} ${speakBtn(w.de)}</span><span class="small muted">${wordExtra(w)}${wordExtra(w) ? ' · ' : ''}${esc(w.ru)}</span>`;
+      answer = `<span class="answer">${wordHtml(w)} ${speakBtn(w.de)}${noteBtn(w.de, w.ru)}</span><span class="small muted">${wordExtra(w)}${wordExtra(w) ? ' · ' : ''}${esc(w.ru)}</span>`;
     }
     const accept = item.t === 'build' && !fb.ok && !fb.accepted && (fb.typed || '').trim()
       ? '<button class="btn ghost small" data-act="accept">Мой вариант тоже верный</button>' : '';
@@ -1313,7 +1317,7 @@
     importState: (raw) => { state = mergeState(state, normalizeState(raw)); commit(); },
     exportState: () => JSON.stringify(state),
     checkSentence, markSentence, hintWords, sentenceForm, checkTyped,
-    esc, shuffle, plural, dayKey, addDays, startOfDay, wordHtml, wordExtra, wordStatus, speak, speakBtn,
+    esc, shuffle, plural, dayKey, addDays, startOfDay, wordHtml, wordExtra, wordStatus, speak, speakBtn, noteBtn,
     countAnswer, commit, render, subnav, nextUnit, unitSteps, GROUPS, startLearnWords,
     countResult: (ok) => { countAnswer(); if (ok) { const k = dayKey(); state.ok = { ...asObj(state.ok), [k]: (asObj(state.ok)[k] || 0) + 1 }; } }, streak, dueWords, startedWords, startWordSession,
     noteMistake: (key, data) => { noteMistake(key, data); commit(); },
