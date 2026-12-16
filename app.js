@@ -229,7 +229,12 @@
     const rules = { ...a.rules };
     Object.entries(b.rules).forEach(([k, v]) => { rules[k] = Math.max(rules[k] || 0, Number(v) || 0); });
     const maxMap = (x, y) => { const out = { ...x }; Object.entries(y).forEach(([k, v]) => { out[k] = Math.max(out[k] || 0, Number(v) || 0); }); return out; };
-    return { ...a, words, units, rules, days: maxMap(a.days, b.days), ok: maxMap(asObj(a.ok), asObj(b.ok)), ext: { ...asObj(b.ext), ...asObj(a.ext) }, updated: Date.now() };
+    return { ...a, words, units, rules, days: maxMap(a.days, b.days), ok: maxMap(asObj(a.ok), asObj(b.ok)), ext: mergeExt(asObj(a.ext), asObj(b.ext)), updated: Date.now() };
+  }
+  /* Тетрадь складываем запись к записи, в остальном важнее настройки этого устройства. */
+  function mergeExt(a, b) {
+    const nb = window.DW_NB && (a.nb || b.nb) ? { nb: window.DW_NB.merge(a.nb, b.nb) } : {};
+    return { ...b, ...a, ...nb };
   }
 
   function learnWord(key, firstTry) {
@@ -434,7 +439,7 @@
 
       <section class="small muted" style="margin:0 6px">
         ${ui.confirmReset
-          ? '<div class="confirm"><span>Удалить весь прогресс? Это нельзя отменить.</span><button class="btn small" data-act="reset-yes">Да, удалить</button><button class="btn ghost small" data-act="reset-no">Отмена</button></div>'
+          ? '<div class="confirm"><span>Удалить весь прогресс? Это нельзя отменить. Записи в «Тетради» останутся.</span><button class="btn small" data-act="reset-yes">Да, удалить</button><button class="btn ghost small" data-act="reset-no">Отмена</button></div>'
           : '<button class="btn ghost small" data-act="reset-ask">Сбросить прогресс</button>'}
       </section>`;
   }
@@ -1210,7 +1215,7 @@
     close: () => { session = null; },
     'reset-ask': () => { ui = { ...ui, confirmReset: true }; render(); },
     'reset-no': () => { ui = { ...ui, confirmReset: false }; render(); },
-    'reset-yes': () => { state = freshState(); ui = { ...ui, confirmReset: false, level: null }; commit(); render(); },
+    'reset-yes': () => { const { nb } = asObj(state.ext); state = { ...freshState(), ext: nb ? { nb } : {} }; ui = { ...ui, confirmReset: false, level: null }; commit(); render(); },
   };
 
   document.addEventListener('click', (ev) => {
@@ -1292,6 +1297,7 @@
   /* Переключатель между соседними экранами одной вкладки. items: [[hash, подпись], …]. */
   const SUBNAV = {
     grammar: [['rules', 'Правила'], ['guide', 'Шпаргалки'], ['tables', 'Таблицы']],
+    notebook: [['notebook', 'Моя тетрадь'], ['nb-verbs', 'Полезные глаголы']],
   };
   function subnav(group, active) {
     const items = SUBNAV[group] || [];
